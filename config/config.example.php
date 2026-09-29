@@ -8,7 +8,7 @@
  */
 
 define('APP_NAME',     'Pesquisa');
-define("APP_VERSION",  "2.6.1");
+define("APP_VERSION",  "3.0.1");
 
 /**
  * Maximo de eleitores que cada fiscal pode ter na LISTA ATIVA.
