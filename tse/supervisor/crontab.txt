@@ -1,0 +1,5 @@
+# =============================================================================
+# Crontab — agendador do Laravel
+# Adicione com: crontab -u www -e
+# =============================================================================
+* * * * * cd /www/wwwroot/tse-resultados && php artisan schedule:run >> /dev/null 2>&1

@@ -1,0 +1,51 @@
+# =====================================================================
+#  Rádio Campanha (/radio) — app independente do sistema campanhamaceio.com
+#  Este .htaccess liga o próprio mod_rewrite: as regras do .htaccess da raiz
+#  (front controller index.php do sistema) NÃO se aplicam aqui dentro.
+# =====================================================================
+DirectoryIndex index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Apache + PHP-FPM descartam o header Authorization: repassa para o PHP
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    # Pasta privada e arquivos internos da API nunca são servidos
+    RewriteRule ^_app(/|$) - [R=404,L]
+    RewriteRule ^api/_ - [R=404,L]
+    # Painel do administrador em /radio/admin (sem .php)
+    # Sempre https (atrás da Cloudflare o Apache recebe http: confia no X-Forwarded-Proto)
+    RewriteCond %{HTTP:X-Forwarded-Proto} =http
+    RewriteRule ^(.*)$ https://campanhamaceio.com/radio/$1 [R=301,L]
+    RewriteRule ^admin/$ https://campanhamaceio.com/radio/admin [R=301,L]
+    RewriteRule ^admin$ admin.php [L]
+    # Cadastro antigo: tudo foi para o painel do admin (2026-09-29)
+    RewriteRule ^usuarios(\.php)?/?$ https://campanhamaceio.com/radio/admin [R=302,L]
+</IfModule>
+
+# Arquivos ocultos/sensíveis
+<FilesMatch "^\.|\.(env|sql|md|log|lock|json|sh|service|bak)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+    AddType text/javascript .js
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "same-origin"
+    Header always set Permissions-Policy "microphone=(self), camera=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=31536000"
+    # SW e manifest nunca ficam presos em cache (navegador nem Cloudflare)
+    <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Service-Worker-Allowed "/radio/"
+    </FilesMatch>
+    <FilesMatch "\.php$">
+        Header set Cache-Control "no-store"
+    </FilesMatch>
+</IfModule>

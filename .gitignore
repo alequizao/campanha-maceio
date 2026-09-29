@@ -1,0 +1,31 @@
+# segredos
+config/config.php
+config/database.php
+.env
+credenciais.txt
+# dados de eleitores, fiscais e backups
+storage/
+uploads/
+fiscais/
+backup/
+backups/
+database/backup-*
+database/banco_zerado.sql
+*.sql.gz
+radio/_app/storage/
+tse/storage/
+# cópias antigas e pacotes
+modelo1/
+modelo2/
+aaaaaaa/
+*.tar.gz
+*.tgz
+*.bak*
+*.log
+vendor/
+node_modules/
+.claude/
+sync-vps.sh
+motivodoerro.txt
+proposta.html
+database/upgrade_v17b_recuperar_excluidos.sql

@@ -1,0 +1,81 @@
+# Apache - reescreve tudo para o front controller (index.php na raiz),
+# que por sua vez delega para public/index.php.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # O Apache nao repassa o header Authorization para o PHP-FPM por padrao:
+    # sem esta linha a API responde 401 mesmo com token correto (foi o que
+    # aconteceu com o script de conferencia do TSE).
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Subprojeto tse/ tem seu proprio front controller via Alias
+    RewriteRule ^tse(/.*)?$ - [L]
+
+    # Servir arquivos estaticos de public/assets/* sem cair no front controller
+    RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+
+    # Arquivos do PWA (escopo raiz)
+    RewriteRule ^icons/(.*)$            public/icons/$1            [L]
+    RewriteRule ^manifest\.json$        public/manifest.json       [L]
+    RewriteRule ^sw\.js$                public/sw.js               [L]
+    RewriteRule ^offline\.html$         public/offline.html        [L]
+    RewriteRule ^favicon\.ico$          public/icons/favicon-32.png [L]
+    RewriteRule ^browserconfig\.xml$    public/browserconfig.xml   [L]
+
+    # Se o caminho aponta para arquivo/diretorio existente, serve normalmente
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Tudo o mais vai para o front controller
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Bloqueia listagem de diretorio
+Options -Indexes
+
+# -----------------------------------------------------------------------------
+# BLOQUEIO DE ARQUIVOS SENSIVEIS
+# -----------------------------------------------------------------------------
+# A regra antiga cobria apenas .env .sql .md .log - e deixava passar:
+#   credenciais.txt  (senha do admin em texto puro)
+#   motivodoerro.txt (anotacoes internas)
+#   *.tar.gz         (o codigo-fonte INTEIRO, com as credenciais dentro)
+# Qualquer pessoa na internet baixava esses arquivos sem login.
+# Encontrado no teste de seguranca de 08/08/2026 e corrigido aqui.
+<FilesMatch "\.(env|sql|md|log|txt|ini|bak|old|orig|swp|sh|yml|yaml|json~|tar|gz|tgz|zip|rar|7z)$">
+    Require all denied
+</FilesMatch>
+
+# O manifest do PWA e o unico .json que precisa ser publico - liberado
+# explicitamente para nao ser pego pela regra acima caso ela cresca.
+<Files "manifest.json">
+    Require all granted
+</Files>
+
+# Pastas que nunca devem ser servidas, mesmo que alguem crie um arquivo com
+# extensao "inocente" dentro delas.
+RedirectMatch 404 ^/(backups|database|config|routes|app)(/|$)
+
+# Arquivos ocultos (.git, .env, .DS_Store...)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Headers especificos do PWA
+<IfModule mod_headers.c>
+    <FilesMatch "sw\.js$">
+        Header set Service-Worker-Allowed "/"
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "manifest\.json$">
+        Header set Content-Type "application/manifest+json"
+    </FilesMatch>
+</IfModule>
+
+# Garante MIME types corretos
+<IfModule mod_mime.c>
+    AddType application/manifest+json    .webmanifest .json
+    AddType image/png                    .png
+    AddType text/javascript              .js
+</IfModule>

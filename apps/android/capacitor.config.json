@@ -1,0 +1,34 @@
+{
+  "appId": "br.com.publishdev.campanhaal",
+  "appName": "Campanha AL",
+  "webDir": "www",
+  "server": {
+    "url": "https://publishdev.com.br/projeto-pesquisa-eleitoral/",
+    "cleartext": false,
+    "androidScheme": "https",
+    "allowNavigation": [
+      "publishdev.com.br",
+      "*.publishdev.com.br"
+    ]
+  },
+  "android": {
+    "backgroundColor": "#0033A0",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "launchAutoHide": true,
+      "backgroundColor": "#0033A0",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0033A0"
+    }
+  }
+}

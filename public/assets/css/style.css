@@ -1,0 +1,1670 @@
+/* Desenvolvido por @alequizao - WhatsApp 5582988717072 */
+/* =====================================================================
+   Pesquisa  ·  MODELO 2
+   Identidade visual: "Designi Alequizao" (Admin Dashboard / SaaS)
+   - Flat e minimalista, sidebar fixa, cards brancos arredondados
+   - Fundo cinza claro, destaque azul (#2563EB)
+   - Fonte Inter + Font Awesome (icones de linha)
+   - Mesmas classes .al-* do sistema original => views nao precisam mudar
+   ===================================================================== */
+
+:root {
+    /* ---- Paleta Designi Alequizao ---- */
+    --cor-primaria:   #2563EB;  /* azul - destaque / item ativo */
+    --cor-primaria-d: #1d4ed8;
+    --cor-fundo:      #F5F5F5;  /* fundo da pagina */
+    --cor-card:       #FFFFFF;  /* cards, sidebar e login */
+    --cor-texto:      #333333;  /* texto principal */
+    --cor-texto-sec:  #777777;  /* texto secundario */
+    --cor-acao:       #2B2B2B;  /* botao de acao escuro (grafite) */
+    --cor-acao-h:     #1a1a1a;
+    --cor-borda:      #ECECEC;  /* bordas / divisores */
+    --raio:           10px;     /* arredondamento padrao */
+
+    /* ---- Aliases legados (views usam var(--al-*) inline) ---- */
+    --al-azul:       #2B2B2B;
+    --al-azul-d:     #1a1a1a;
+    --al-vermelho:   #e74c3c;
+    --al-vermelho-d: #c0392b;
+    --al-branco:     #FFFFFF;
+    --al-cinza-bg:   #F5F5F5;
+    --al-cinza-bd:   #ECECEC;
+    --al-texto:      #333333;
+    --al-mute:       #777777;
+    --al-sucesso:    #1e9e57;
+    --al-erro:       #e74c3c;
+    --al-amarelo:    #f0a020;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--cor-primaria-d); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* =====================================================================
+   LAYOUT GERAL (sidebar fixa + area de conteudo)
+   ===================================================================== */
+body.al-app { background: var(--cor-fundo); }
+
+/* ---- SIDEBAR ---- */
+.al-sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 250px;
+    background: var(--cor-card);
+    border-right: 1px solid var(--cor-borda);
+    display: flex;
+    flex-direction: column;
+    z-index: 1030;
+}
+.al-sidebar .al-brand {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: 1.3rem 1.25rem;
+    border-bottom: 1px solid var(--cor-borda);
+    color: var(--cor-texto);
+    font-weight: 800;
+}
+.al-sidebar .al-brand:hover { text-decoration: none; }
+.al-brand .al-logo-m {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px; height: 38px;
+    background: var(--cor-primaria);
+    color: #fff;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1.25rem;
+    line-height: 1;
+    letter-spacing: -1px;
+    flex: 0 0 auto;
+}
+.al-brand-txt { display: flex; flex-direction: column; line-height: 1.1; }
+.al-brand-txt small {
+    font-weight: 500;
+    font-size: .72rem;
+    color: var(--cor-texto-sec);
+    letter-spacing: .3px;
+}
+
+/* ---- Menu da sidebar ---- */
+.al-menu {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    padding: 1rem .75rem;
+    overflow-y: auto;
+    flex: 1;
+}
+.al-menu a {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .7rem .85rem;
+    border-radius: var(--raio);
+    color: var(--cor-texto-sec);
+    font-size: .94rem;
+    font-weight: 500;
+    transition: background .15s, color .15s;
+}
+.al-menu a i { width: 20px; text-align: center; font-size: 1rem; }
+.al-menu a:hover {
+    background: #eef4ff;
+    color: var(--cor-texto);
+    text-decoration: none;
+}
+.al-menu a.active {
+    background: var(--cor-primaria);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(37,99,235,.35);
+}
+.al-menu a.active i { color: #fff; }
+
+/* ---- Rodape da sidebar ---- */
+.al-sidebar-foot {
+    border-top: 1px solid var(--cor-borda);
+    padding: .9rem 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+.al-logout {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--cor-texto-sec);
+    font-weight: 600;
+    font-size: .9rem;
+    padding: .55rem .6rem;
+    border-radius: var(--raio);
+    transition: background .15s, color .15s;
+}
+.al-logout:hover { background: #fdecec; color: var(--al-vermelho); text-decoration: none; }
+.al-ver { font-size: .74rem; color: #aaa; padding-left: .6rem; }
+
+.al-pwa-install-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    background: transparent;
+    color: var(--cor-texto-sec);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: .55rem .6rem;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+}
+.al-pwa-install-btn:hover { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+.al-pwa-install-btn svg { display: block; }
+
+/* ---- AREA DE CONTEUDO ---- */
+.al-content {
+    margin-left: 250px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---- TOPBAR ---- */
+.al-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1010;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .9rem 1.6rem;
+    background: var(--cor-card);
+    border-bottom: 1px solid var(--cor-borda);
+}
+.al-topbar-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--cor-texto);
+}
+.al-topbar-title small { display:block; font-weight:500; font-size:.78rem; color:var(--cor-texto-sec); }
+.al-user-badge {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    background: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    padding: .4rem .4rem .4rem .85rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    color: var(--cor-texto);
+    font-weight: 600;
+}
+.al-user-badge .al-avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--cor-primaria);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: .85rem;
+}
+.al-user-badge .al-utipo { font-weight: 500; color: var(--cor-texto-sec); font-size: .76rem; }
+
+/* ---- MAIN ---- */
+main.al-main {
+    flex: 1;
+    padding: 1.6rem;
+    max-width: 1400px;
+    width: 100%;
+}
+.al-page-title {
+    color: var(--cor-texto);
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin: 0 0 1.1rem;
+    display: flex; align-items: center; gap: .6rem;
+}
+.al-page-title::before {
+    content: ''; display: inline-block;
+    width: 4px; height: 22px;
+    background: var(--cor-primaria);
+    border-radius: 3px;
+}
+
+/* =====================================================================
+   CARDS
+   ===================================================================== */
+.al-card {
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(15,23,42,.05);
+}
+.al-card.compact { padding: 1rem; }
+.al-card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap; gap: .5rem;
+}
+.al-card-title {
+    color: var(--cor-texto);
+    font-weight: 700;
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+/* ---- STAT CARDS ---- */
+.al-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.al-stat {
+    background: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-left: 5px solid var(--cor-primaria);
+    border-radius: var(--raio);
+    padding: 1.1rem;
+    box-shadow: 0 2px 10px rgba(15,23,42,.05);
+}
+.al-stat.danger    { border-left-color: var(--al-vermelho); }
+.al-stat.success   { border-left-color: var(--al-sucesso); }
+.al-stat.warning   { border-left-color: var(--al-amarelo); }
+.al-stat .label {
+    font-size: .8rem;
+    text-transform: uppercase;
+    color: var(--cor-texto-sec);
+    letter-spacing: .5px;
+    font-weight: 600;
+}
+.al-stat .value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--cor-texto);
+    margin-top: .25rem;
+}
+.al-stat.danger .value  { color: var(--al-vermelho); }
+.al-stat.success .value { color: var(--al-sucesso); }
+
+/* =====================================================================
+   BOTOES
+   ===================================================================== */
+.btn-al {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .58rem 1.15rem;
+    border-radius: var(--raio);
+    border: 1px solid transparent;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: .92rem;
+    transition: all .15s;
+    line-height: 1.3;
+}
+.btn-al:hover { text-decoration: none; transform: translateY(-1px); }
+
+/* primario = destaque amarelo-laranja */
+.btn-al-primary {
+    background: var(--cor-primaria);
+    color: #fff;
+    border-color: var(--cor-primaria);
+}
+.btn-al-primary:hover { background: var(--cor-primaria-d); border-color: var(--cor-primaria-d); color: #fff; }
+
+/* secundario = acao escura (grafite) */
+.btn-al-secondary {
+    background: var(--cor-acao);
+    color: #fff;
+    border-color: var(--cor-acao);
+}
+.btn-al-secondary:hover { background: var(--cor-acao-h); color: #fff; }
+
+/* botao escuro de acao (alias semantico) */
+.btn-acao { background: var(--cor-acao); color: #fff; border-color: var(--cor-acao); }
+.btn-acao:hover { background: var(--cor-acao-h); color:#fff; }
+
+.btn-al-outline {
+    background: #fff;
+    color: var(--cor-texto);
+    border-color: var(--cor-borda);
+}
+.btn-al-outline:hover { background: #eef4ff; color: var(--cor-primaria-d); border-color: var(--cor-primaria); }
+
+.btn-al-danger {
+    background: #fff;
+    color: var(--al-vermelho);
+    border-color: var(--al-vermelho);
+}
+.btn-al-danger:hover { background: var(--al-vermelho); color: #fff; }
+
+.btn-sm { padding: .32rem .7rem; font-size: .82rem; }
+.btn-whatsapp { background: #25D366; color: #fff !important; border-color: #25D366; }
+.btn-whatsapp:hover { background: #1da955; color: #fff; }
+
+/* =====================================================================
+   FORMULARIOS
+   ===================================================================== */
+.al-form-group { margin-bottom: 1rem; }
+.al-form-group label {
+    display: block;
+    margin-bottom: .35rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+    font-size: .9rem;
+}
+.al-form-group label .req { color: var(--al-vermelho); }
+.al-input, .al-select, .al-textarea {
+    width: 100%;
+    padding: .6rem .75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: .95rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--cor-texto);
+    transition: border .15s, box-shadow .15s;
+}
+.al-input:focus, .al-select:focus, .al-textarea:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.18);
+}
+.al-textarea { min-height: 110px; resize: vertical; }
+.al-form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+/* =====================================================================
+   TABELAS
+   ===================================================================== */
+.al-table-wrap { overflow-x: auto; }
+.al-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    overflow: hidden;
+}
+.al-table thead th {
+    background: #f7f9fc;
+    color: var(--cor-texto-sec);
+    text-align: left;
+    padding: .8rem .85rem;
+    font-size: .76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+.al-table tbody td {
+    padding: .7rem .85rem;
+    border-top: 1px solid var(--cor-borda);
+    font-size: .92rem;
+    vertical-align: middle;
+}
+.al-table tbody tr:hover { background: #f5f9ff; }
+.al-table .actions { display: flex; gap: .35rem; flex-wrap: wrap; }
+
+/* =====================================================================
+   STATUS BADGES (semantica do padrao Alequizao)
+   ===================================================================== */
+.al-status {
+    display: inline-block;
+    padding: .26rem .7rem;
+    border-radius: 30px;
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .2px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+.al-status.confirmado { background: #e6f7ee; color: #1e9e57; }
+.al-status.indeciso   { background: #fff4e0; color: #c47f12; }
+.al-status.nao_apto   { background: #fdecec; color: #d9433a; }
+
+/* ---- TIPO BADGE ---- */
+.al-tipo {
+    display: inline-block;
+    padding: .22rem .6rem;
+    border-radius: 6px;
+    font-size: .74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+}
+.al-tipo.supervisao  { background: var(--cor-acao);    color: #fff; }
+.al-tipo.delegado    { background: var(--cor-primaria); color: #fff; }
+.al-tipo.fiscal      { background: var(--cor-fundo);    color: var(--cor-texto); border:1px solid var(--cor-borda); }
+
+/* =====================================================================
+   TSE FEEDBACK (validacao zona/secao)
+   ===================================================================== */
+.al-tse-box {
+    margin: -.25rem 0 1rem;
+    padding: .8rem 1rem;
+    border-radius: var(--raio);
+    border: 1px solid var(--cor-borda);
+    background: #fafafa;
+    font-size: .9rem;
+}
+.al-tse-box.loading { color: var(--cor-texto-sec); font-style: italic; }
+.al-tse-box.erro {
+    background: #fdecec;
+    border-color: #f3c0c0;
+    color: var(--al-vermelho);
+    font-weight: 500;
+}
+.al-tse-box.ok {
+    background: #e6f7ee;
+    border-color: #b8e0c2;
+    border-left: 4px solid var(--cor-primaria);
+}
+.al-tse-box.ok .lbl {
+    font-size: .7rem; font-weight: 700; color: #1e9e57;
+    letter-spacing: .5px; text-transform: uppercase;
+    margin-bottom: .25rem;
+}
+.al-tse-box.ok .info  { font-weight: 700; color: var(--cor-texto); }
+.al-tse-box.ok .local { color: var(--cor-texto); margin-top: .15rem; }
+.al-tse-box.ok .meta  { font-size: .8rem; color: var(--cor-texto-sec); margin-top: .15rem; }
+
+/* ---- APT BADGE (Estadual / Federal) ---- */
+.apt-list { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .25rem; line-height: 1; }
+.apt { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.apt .apt-box {
+    width: 14px; height: 14px;
+    border: 2px solid currentColor;
+    border-radius: 3px;
+    position: relative; flex-shrink: 0; box-sizing: border-box; background: transparent;
+}
+.apt.on  { color: #1e9e57; }
+.apt.off { color: #B0B6BD; }
+.apt-toggle { cursor: pointer; user-select: none; }
+.apt-toggle.busy { opacity: .5; pointer-events: none; }
+.al-status-flash { animation: alStatusFlash 1.2s ease; }
+@keyframes alStatusFlash { 0% { box-shadow: 0 0 0 0 rgba(30,158,87,.6); } 100% { box-shadow: 0 0 0 10px rgba(30,158,87,0); } }
+.apt.on .apt-box { background: #1e9e57; border-color: #1e9e57; }
+.apt.on .apt-box::after {
+    content: ""; position: absolute; left: 2px; top: -1px;
+    width: 5px; height: 9px;
+    border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+    transform: rotate(45deg);
+}
+
+/* =====================================================================
+   ALERTAS / FLASH
+   ===================================================================== */
+.al-flash {
+    padding: .85rem 1.1rem;
+    border-radius: var(--raio);
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    font-size: .92rem;
+}
+.al-flash.success { background: #e6f7ee; color: #1e9e57; border-left-color: #1e9e57; }
+.al-flash.error   { background: #fdecec; color: #d9433a; border-left-color: #d9433a; }
+.al-flash.info    { background: #fff4e0; color: #c47f12; border-left-color: var(--cor-primaria); }
+
+/* =====================================================================
+   LOGIN (card central - identidade Maceio: azul + vermelho)
+   ===================================================================== */
+.al-login-bg {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #0033A0 0%, #002577 100%);
+    padding: 1rem;
+}
+.al-login-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 2.25rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    border-top: 5px solid #C8102E;
+}
+.al-login-card h1 {
+    color: #0033A0;
+    font-size: 1.4rem;
+    margin: 0 0 .25rem;
+    text-align: center;
+}
+.al-login-card .subtitle {
+    text-align: center;
+    color: var(--cor-texto-sec);
+    font-size: .85rem;
+    margin-bottom: 1.75rem;
+}
+/* Botao "Entrar" do login: vermelho Maceio (mantem dashboard azul) */
+.al-login-card .btn-al-primary {
+    background: #C8102E;
+    border-color: #C8102E;
+    color: #fff;
+}
+.al-login-card .btn-al-primary:hover {
+    background: #9A0C23;
+    border-color: #9A0C23;
+    color: #fff;
+}
+
+/* =====================================================================
+   PROGRESS BAR
+   ===================================================================== */
+.al-progress {
+    height: 8px;
+    background: var(--cor-borda);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: .25rem;
+}
+.al-progress-bar { height: 100%; background: var(--cor-primaria); transition: width .3s; }
+.al-progress-bar.warning { background: #f0a020; }
+.al-progress-bar.danger  { background: var(--al-vermelho); }
+
+/* =====================================================================
+   UTIL
+   ===================================================================== */
+.flex          { display: flex; }
+.flex-between  { display: flex; justify-content: space-between; align-items: center; }
+.gap-1         { gap: .5rem; }
+.mt-2          { margin-top: 1rem; }
+.mb-0          { margin-bottom: 0; }
+.text-center   { text-align: center; }
+.text-mute     { color: var(--cor-texto-sec); }
+.small         { font-size: .85rem; }
+.fw-bold       { font-weight: 700; }
+.no-underline  { text-decoration: none; }
+
+.al-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: .35rem; vertical-align: middle; }
+
+/* =====================================================================
+   MENU SANDUICHE (mobile) + backdrop
+   ===================================================================== */
+.al-nav-toggle {
+    display: none;
+    background: transparent;
+    border: 0;
+    width: 42px; height: 42px;
+    padding: 9px;
+    cursor: pointer;
+    border-radius: 8px;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+}
+.al-nav-toggle:hover, .al-nav-toggle:focus-visible { background: var(--cor-fundo); outline: none; }
+.al-nav-toggle-bar {
+    display: block; height: 3px; width: 100%;
+    background: var(--cor-texto);
+    border-radius: 2px;
+    transition: transform .25s, opacity .2s;
+}
+.al-nav-toggle.is-open .al-nav-toggle-bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.al-nav-toggle.is-open .al-nav-toggle-bar:nth-child(2) { opacity: 0; }
+.al-nav-toggle.is-open .al-nav-toggle-bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+.al-nav-backdrop { display: none; }
+
+/* =====================================================================
+   RESPONSIVO
+   ===================================================================== */
+@media (max-width: 768px) {
+    /* Sidebar vira off-canvas */
+    .al-sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s ease-out;
+        box-shadow: 8px 0 24px rgba(0,0,0,.18);
+        width: min(82vw, 300px);
+    }
+    .al-sidebar.is-open { transform: translateX(0); }
+
+    .al-content { margin-left: 0; }
+    .al-nav-toggle { display: flex; }
+
+    .al-nav-backdrop {
+        display: block;
+        position: fixed; inset: 0;
+        background: rgba(0,0,0,.45);
+        opacity: 0; pointer-events: none;
+        transition: opacity .2s;
+        z-index: 1025;
+    }
+    .al-nav-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    body.al-nav-locked { overflow: hidden; }
+
+    .al-topbar { padding: .75rem 1rem; }
+    .al-topbar-title { font-size: 1rem; }
+    .al-user-badge .al-utipo { display: none; }
+    main.al-main { padding: 1rem; }
+    .al-card { padding: 1rem; }
+    .al-stat .value { font-size: 1.6rem; }
+}
+
+/* =====================================================================
+   PAGINACAO
+   ===================================================================== */
+.al-pag {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: .75rem;
+    padding: .9rem 0 .25rem;
+    border-top: 1px solid var(--cor-borda);
+    margin-top: .5rem;
+}
+.al-pag-info { color: var(--cor-texto-sec); font-size: .88rem; }
+.al-pag-info strong { color: var(--cor-texto); }
+.al-pag-nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+.al-pag-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 36px; height: 34px; padding: 0 .65rem;
+    border: 1px solid var(--cor-borda); border-radius: 8px;
+    background: #fff; color: var(--cor-texto); font-weight: 600;
+    text-decoration: none; font-size: .85rem;
+    transition: all .12s;
+}
+.al-pag-btn:hover { background: #eef4ff; border-color: var(--cor-primaria); color: var(--cor-primaria-d); }
+.al-pag-btn.is-active { background: var(--cor-primaria); border-color: var(--cor-primaria); color: #fff; cursor: default; }
+.al-pag-btn.is-disabled { opacity: .45; pointer-events: none; cursor: not-allowed; }
+.al-pag-elip { display: inline-flex; align-items: center; min-width: 18px; padding: 0 .3rem; color: #bbb; font-weight: 700; }
+.al-pag-perpage { display: flex; align-items: center; gap: .5rem; color: var(--cor-texto-sec); font-size: .85rem; }
+.al-pag-perpage select { padding: .35rem .5rem; font-size: .85rem; }
+
+@media (max-width: 640px) {
+    .al-pag { flex-direction: column; align-items: stretch; }
+    .al-pag-info, .al-pag-perpage { justify-content: center; text-align: center; }
+    .al-pag-nav { justify-content: center; }
+}
+
+/* =====================================================================
+   PADRAO AJAX PROGRESSIVO - toasts e estado de carregamento
+   (ver public/assets/js/ajax.js)
+   ===================================================================== */
+.al-toasts {
+    position: fixed; z-index: 9999; left: 50%; transform: translateX(-50%);
+    bottom: 1.2rem; display: flex; flex-direction: column; gap: .5rem;
+    width: min(92vw, 420px); pointer-events: none;
+}
+.al-toast {
+    background: #16202E; color: #fff; border-radius: 10px;
+    padding: .7rem 1rem; font-size: .9rem; line-height: 1.4;
+    box-shadow: 0 8px 24px rgba(0,0,0,.22);
+    border-left: 5px solid #157347;
+    animation: al-toast-in .18s ease-out;
+}
+.al-toast.erro { border-left-color: #C8102E; }
+.al-toast.sai  { opacity: 0; transform: translateY(8px); transition: .4s; }
+@keyframes al-toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; } }
+
+.al-carregando { position: relative; opacity: .55; transition: opacity .15s; }
+.al-carregando::after {
+    content: ''; position: absolute; inset: 0; margin: auto;
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 3px solid #E1E5EA; border-top-color: var(--cor-primaria, #0033A0);
+    animation: al-girando .7s linear infinite;
+}
+@keyframes al-girando { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .al-toast, .al-carregando::after { animation: none; }
+}
+
+/* =====================================================================
+   v2.5 - EXCLUSAO COM HISTORICO, BLOQUEIO E RODADAS DE PESQUISA
+   Nada aqui usa cor sozinha para dar o recado: todo estado tem tambem
+   icone e texto, para funcionar em impressao P&B e para quem nao
+   distingue vermelho/verde.
+   ===================================================================== */
+
+/* ---- Linha de eleitor excluido na listagem ---- */
+.al-linha-excluida            { background: #FFF5F5; }
+.al-linha-excluida td         { color: #7A2530; }
+.al-linha-excluida td:first-child { box-shadow: inset 4px 0 0 #C8102E; }
+
+.al-tag-excluido {
+    display: inline-flex; align-items: center; gap: .3rem; flex-wrap: wrap;
+    margin-top: .25rem; font-size: .74rem; font-weight: 600;
+    color: #C8102E; text-transform: uppercase; letter-spacing: .02em;
+}
+.al-tag-bloqueado {
+    background: #C8102E; color: #fff; border-radius: 4px;
+    padding: .05rem .3rem; font-size: .68rem; letter-spacing: .04em;
+}
+/* Selo da rodada de pesquisa (1a, 2a, 3a...) */
+.al-tag-pesquisa {
+    display: inline-block; background: #E7EEFB; color: #0033A0;
+    border: 1px solid #C7D8F5; border-radius: 999px;
+    padding: .05rem .45rem; font-size: .75rem; font-weight: 700;
+}
+.al-tag-pesquisa.atual { background: #0033A0; color: #fff; border-color: #0033A0; }
+
+.al-check-inline {
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .5rem .7rem; border: 1px solid #D7DEE8; border-radius: 8px;
+    background: #fff; cursor: pointer; font-size: .88rem; font-weight: 600;
+    white-space: nowrap;
+}
+.al-check-inline:hover { border-color: #0033A0; }
+.al-check-inline input { width: 16px; height: 16px; cursor: pointer; }
+
+/* ---- Avisos ---- */
+.al-aviso-info, .al-aviso-perigo, .al-aviso-ok {
+    display: flex; gap: .6rem; align-items: flex-start;
+    border-radius: 8px; padding: .7rem .85rem; margin: .6rem 0;
+    font-size: .87rem; line-height: 1.45;
+}
+.al-aviso-info   { background: #EEF4FF; border-left: 4px solid #0033A0; color: #16304F; }
+.al-aviso-perigo { background: #FDECEE; border-left: 4px solid #C8102E; color: #7A1220; }
+.al-aviso-ok     { background: #ECFAF1; border-left: 4px solid #157347; color: #14532D; }
+.al-aviso-info i, .al-aviso-perigo i, .al-aviso-ok i { margin-top: .15rem; }
+
+/* ---- Modais ---- */
+.al-modal {
+    position: fixed; inset: 0; z-index: 9998;
+    background: rgba(15, 23, 42, .55);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem; overflow-y: auto;
+}
+.al-modal[hidden] { display: none; }
+.al-modal-box {
+    background: #fff; border-radius: 14px; width: min(96vw, 540px);
+    max-height: 92vh; display: flex; flex-direction: column;
+    box-shadow: 0 24px 60px rgba(0,0,0,.28); animation: al-modal-in .16s ease-out;
+}
+.al-modal-largo { width: min(96vw, 760px); }
+@keyframes al-modal-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; } }
+
+.al-modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .9rem 1.1rem; border-bottom: 1px solid #E6EAF0;
+}
+.al-modal-head h3 { margin: 0; font-size: 1.02rem; font-weight: 700; }
+.al-modal-x {
+    background: none; border: 0; font-size: 1.6rem; line-height: 1;
+    color: #64748B; cursor: pointer; padding: 0 .3rem;
+}
+.al-modal-x:hover { color: #C8102E; }
+.al-modal-body { padding: 1rem 1.1rem; overflow-y: auto; }
+.al-modal-foot {
+    display: flex; justify-content: flex-end; gap: .5rem;
+    padding: .8rem 1.1rem; border-top: 1px solid #E6EAF0; background: #F8FAFC;
+    border-radius: 0 0 14px 14px;
+}
+.al-modal-lead { font-size: .95rem; margin: 0 0 .5rem; }
+.al-label-forte { display: block; font-weight: 700; font-size: .85rem; margin-bottom: .3rem; }
+
+/* ---- Ficha do eleitor ---- */
+.al-ficha-nome { margin: 0 0 .5rem; font-size: 1.05rem; }
+.al-ficha-sub  { margin: 1rem 0 .4rem; font-size: .85rem; text-transform: uppercase;
+                 letter-spacing: .04em; color: #64748B; }
+.al-ficha-resumo {
+    display: flex; flex-wrap: wrap; gap: .9rem; padding: .6rem .8rem;
+    background: #F1F5F9; border-radius: 8px; font-size: .85rem;
+}
+.al-timeline { list-style: none; margin: 0; padding: 0; }
+.al-timeline li {
+    border-left: 2px solid #D7DEE8; padding: .45rem 0 .45rem .8rem;
+    margin-left: .3rem; font-size: .87rem;
+}
+.al-timeline li:hover { border-left-color: #0033A0; }
+.al-tl-data { display: block; font-size: .74rem; color: #64748B; }
+
+/* ---- Cartoes de numeros dos relatorios novos ---- */
+.al-cards-motivo { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.al-card-motivo {
+    background: #fff; border: 1px solid #E6EAF0; border-radius: 10px;
+    padding: .75rem .85rem;
+}
+.al-card-motivo .n { font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+.al-card-motivo .r { font-size: .8rem; color: #64748B; }
+.al-card-motivo.perigo { border-left: 4px solid #C8102E; }
+.al-card-motivo.ok     { border-left: 4px solid #157347; }
+.al-card-motivo.info   { border-left: 4px solid #0033A0; }
+
+/* ---- Barra de proporcao (base viva x perdas) ---- */
+.al-barra { height: 8px; border-radius: 4px; background: #E6EAF0; overflow: hidden; display: flex; }
+.al-barra span { display: block; height: 100%; }
+.al-barra .viva  { background: #157347; }
+.al-barra .perda { background: #C8102E; }
+
+@media print {
+    .al-modal, .al-nav, .al-topbar, .actions, .btn-al { display: none !important; }
+    .al-linha-excluida { background: none; }
+    .al-linha-excluida td:first-child { box-shadow: none; }
+}
+
+
+/* =====================================================================
+   PAINEL DE PESQUISA (v2.5) - visual de aplicativo iOS
+   ---------------------------------------------------------------------
+   Por que iOS aqui e nao o resto do sistema: esta e a UNICA tela usada
+   com o polegar, na rua, enquanto se liga para as pessoas. O padrao da
+   Apple resolve isso melhor que uma tabela - lista agrupada, alvos de
+   toque grandes, cabecalho fixo com desfoque e acao principal sempre ao
+   alcance. As demais telas continuam no padrao Designi Alequizao.
+
+   Escopo: tudo abaixo vive dentro de .al-painel-ios, para nao vazar
+   estilo para as outras paginas.
+   ===================================================================== */
+.al-painel-ios {
+    --ios-azul:   #007AFF;
+    --ios-verde:  #34C759;
+    --ios-verm:   #FF3B30;
+    --ios-laran:  #FF9500;
+    --ios-fundo:  #F2F2F7;
+    --ios-card:   #FFFFFF;
+    --ios-txt:    #1C1C1E;
+    --ios-txt2:   #8E8E93;
+    --ios-linha:  #E5E5EA;
+    --ios-raio:   14px;
+
+    background: var(--ios-fundo);
+    color: var(--ios-txt);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter',
+                 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -.011em;
+    margin: -1rem;            /* encosta nas bordas, como app */
+    padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+    min-height: 100%;
+}
+
+/* ---- Titulo grande, como as telas nativas ---- */
+.al-painel-ios .ios-titulo {
+    font-size: 2rem; font-weight: 700; letter-spacing: -.03em;
+    margin: .3rem 0 .1rem;
+}
+.al-painel-ios .ios-sub { color: var(--ios-txt2); font-size: .93rem; margin: 0 0 1rem; }
+
+/* ---- Cartao / lista agrupada ---- */
+.al-painel-ios .ios-grupo {
+    background: var(--ios-card); border-radius: var(--ios-raio);
+    margin-bottom: 1rem; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,.05);
+}
+.al-painel-ios .ios-secao-rot {
+    font-size: .78rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--ios-txt2);
+    margin: 1.2rem .8rem .4rem;
+}
+
+/* ---- Barra de busca estilo iOS ---- */
+.al-painel-ios .ios-busca { position: relative; margin-bottom: .8rem; }
+.al-painel-ios .ios-busca input {
+    width: 100%; border: 0; background: rgba(118,118,128,.12);
+    border-radius: 10px; padding: .65rem .8rem .65rem 2.2rem;
+    font-size: 1rem; color: var(--ios-txt); -webkit-appearance: none;
+}
+.al-painel-ios .ios-busca input::placeholder { color: var(--ios-txt2); }
+.al-painel-ios .ios-busca input:focus { outline: 2px solid var(--ios-azul); outline-offset: 0; }
+.al-painel-ios .ios-busca .lupa {
+    position: absolute; left: .75rem; top: 50%; transform: translateY(-50%);
+    color: var(--ios-txt2); font-size: .9rem; pointer-events: none;
+}
+
+/* ---- Controle segmentado (Todos / Falta ligar / Contatados) ---- */
+.al-painel-ios .ios-seg {
+    display: flex; background: rgba(118,118,128,.12); border-radius: 9px;
+    padding: 2px; gap: 2px; margin-bottom: .8rem;
+}
+.al-painel-ios .ios-seg button {
+    flex: 1; border: 0; background: transparent; border-radius: 7px;
+    padding: .45rem .3rem; font-size: .85rem; font-weight: 600;
+    color: var(--ios-txt); cursor: pointer; transition: .15s;
+}
+.al-painel-ios .ios-seg button[aria-pressed="true"] {
+    background: var(--ios-card); box-shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+
+/* ---- Selects como linha de formulario iOS ---- */
+.al-painel-ios .ios-campo {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: .8rem; padding: .7rem .9rem; border-bottom: .5px solid var(--ios-linha);
+}
+.al-painel-ios .ios-campo:last-child { border-bottom: 0; }
+.al-painel-ios .ios-campo label { font-size: .95rem; font-weight: 500; white-space: nowrap; }
+.al-painel-ios .ios-campo select {
+    border: 0; background: transparent; text-align: right; direction: rtl;
+    font-size: .95rem; color: var(--ios-azul); font-weight: 500;
+    max-width: 62%; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.al-painel-ios .ios-campo select:focus { outline: none; text-decoration: underline; }
+
+/* ---- Linha do fiscal ---- */
+.al-painel-ios .ios-fiscal {
+    display: flex; align-items: center; gap: .8rem;
+    padding: .8rem .9rem; border-bottom: .5px solid var(--ios-linha);
+}
+.al-painel-ios .ios-grupo > .ios-fiscal:last-child { border-bottom: 0; }
+.al-painel-ios .ios-avatar {
+    width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%;
+    background: linear-gradient(160deg, #5AC8FA, #007AFF);
+    color: #fff; font-weight: 600; font-size: 1.05rem;
+    display: flex; align-items: center; justify-content: center;
+}
+.al-painel-ios .ios-fiscal-txt { flex: 1; min-width: 0; }
+.al-painel-ios .ios-fiscal-nome { font-size: 1rem; font-weight: 600; }
+.al-painel-ios .ios-fiscal-sub  { font-size: .8rem; color: var(--ios-txt2); }
+.al-painel-ios .ios-fiscal-sub a { color: var(--ios-azul); text-decoration: none; }
+
+/* Progresso: barra fina, sem texto redundante */
+.al-painel-ios .ios-prog {
+    height: 5px; border-radius: 3px; background: rgba(118,118,128,.16);
+    overflow: hidden; margin-top: .35rem;
+}
+.al-painel-ios .ios-prog span { display: block; height: 100%; background: var(--ios-verde); }
+
+/* Botao redondo de acao (Visualizar / imprimir) */
+.al-painel-ios .ios-acao {
+    border: 0; background: rgba(0,122,255,.1); color: var(--ios-azul);
+    border-radius: 999px; padding: .45rem .9rem; font-size: .88rem;
+    font-weight: 600; text-decoration: none; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: .35rem; cursor: pointer;
+}
+.al-painel-ios .ios-acao:active { background: rgba(0,122,255,.22); }
+.al-painel-ios .ios-acao.cinza { background: rgba(118,118,128,.12); color: var(--ios-txt2); }
+
+/* ---- Cartao do eleitor ---- */
+.al-painel-ios .ios-eleitores { background: var(--ios-fundo); padding: .6rem; }
+.al-painel-ios .ios-eleitor {
+    background: var(--ios-card); border-radius: 12px;
+    padding: .75rem .85rem; margin-bottom: .55rem;
+}
+/* Contatado: faixa verde a esquerda + check. Cor NUNCA sozinha. */
+.al-painel-ios .ios-eleitor.feito { box-shadow: inset 3px 0 0 var(--ios-verde); }
+
+.al-painel-ios .ios-el-topo { display: flex; justify-content: space-between; gap: .6rem; }
+.al-painel-ios .ios-el-nome { font-size: 1rem; font-weight: 600; }
+.al-painel-ios .ios-el-meta { font-size: .78rem; color: var(--ios-txt2); }
+.al-painel-ios .ios-el-estado {
+    font-size: .75rem; font-weight: 600; color: var(--ios-txt2);
+    text-align: right; white-space: nowrap;
+}
+.al-painel-ios .ios-el-estado.ok       { color: var(--ios-verde); }
+.al-painel-ios .ios-el-estado.pendente { color: var(--ios-laran); }
+
+/* Botoes de telefone: alvo grande, como no app de contatos */
+.al-painel-ios .ios-tels { display: flex; gap: .4rem; flex-wrap: wrap; margin: .6rem 0; }
+.al-painel-ios .ios-btn-tel, .al-painel-ios .ios-btn-wa, .al-painel-ios .ios-btn-ico {
+    display: inline-flex; align-items: center; gap: .35rem;
+    border-radius: 10px; padding: .5rem .8rem; font-size: .88rem;
+    font-weight: 600; text-decoration: none; border: 0; cursor: pointer;
+    min-height: 38px;
+}
+.al-painel-ios .ios-btn-tel { background: var(--ios-azul);  color: #fff; }
+.al-painel-ios .ios-btn-wa  { background: var(--ios-verde); color: #fff; }
+.al-painel-ios .ios-btn-ico { background: rgba(118,118,128,.12); color: var(--ios-txt2); }
+.al-painel-ios .ios-btn-tel:active, .al-painel-ios .ios-btn-wa:active { filter: brightness(.9); }
+
+/* Chips de marcacao */
+.al-painel-ios .ios-chips {
+    display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; margin-bottom: .45rem;
+}
+.al-painel-ios .ios-chip-rot {
+    width: 100%; font-size: .72rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--ios-txt2); margin-bottom: .1rem;
+}
+.al-painel-ios .ios-chip {
+    border: 1px solid var(--ios-linha); background: var(--ios-card);
+    color: var(--ios-txt); border-radius: 999px;
+    padding: .4rem .8rem; font-size: .83rem; font-weight: 600;
+    cursor: pointer; transition: .12s; min-height: 34px;
+}
+.al-painel-ios .ios-chip:active { transform: scale(.96); }
+/* Ligado: preenchido + borda forte. Nao depende so da cor. */
+.al-painel-ios .ios-chip[aria-pressed="true"] {
+    background: var(--ios-azul); border-color: var(--ios-azul); color: #fff;
+}
+.al-painel-ios .ios-chip.res[aria-pressed="true"] {
+    background: var(--ios-verde); border-color: var(--ios-verde);
+}
+.al-painel-ios .ios-chip.res[aria-pressed="true"]::before { content: '✓ '; }
+
+.al-painel-ios textarea.ios-obs {
+    width: 100%; border: 0; background: rgba(118,118,128,.08);
+    border-radius: 10px; padding: .55rem .7rem; font-size: .9rem;
+    resize: vertical; min-height: 38px; color: var(--ios-txt);
+    font-family: inherit;
+}
+.al-painel-ios textarea.ios-obs:focus { outline: 2px solid var(--ios-azul); }
+
+/* ---- Faixa fixa de pendencias offline ---- */
+.al-painel-ios .ios-fila {
+    position: fixed; left: .8rem; right: .8rem;
+    bottom: calc(.8rem + env(safe-area-inset-bottom));
+    z-index: 9990; max-width: 520px; margin: auto;
+    background: rgba(255,149,0,.95); color: #fff;
+    border-radius: 14px; padding: .7rem .9rem; font-size: .87rem;
+    display: flex; gap: .6rem; align-items: center;
+    box-shadow: 0 8px 28px rgba(0,0,0,.2);
+    backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* ---- Modo escuro do aparelho ---- */
+@media (prefers-color-scheme: dark) {
+    .al-painel-ios {
+        --ios-fundo: #000000; --ios-card: #1C1C1E; --ios-txt: #FFFFFF;
+        --ios-txt2: #8E8E93;  --ios-linha: #38383A;
+    }
+    .al-painel-ios .ios-eleitores { background: #000; }
+    .al-painel-ios .ios-busca input,
+    .al-painel-ios .ios-seg { background: rgba(118,118,128,.24); }
+    .al-painel-ios .ios-seg button[aria-pressed="true"] { background: #636366; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .al-painel-ios .ios-chip:active { transform: none; }
+}
+
+@media print { .al-painel-ios { display: none; } }
+
+/* =====================================================================
+   MANUAL DO SISTEMA (v2.5)
+   Texto largo demais cansa: a coluna e limitada em ~72ch, que e a medida
+   confortavel de leitura. Tudo aqui imprime bem em preto e branco.
+   ===================================================================== */
+.man-topo {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;
+}
+.man-vercomo { display: flex; align-items: center; gap: .45rem; }
+.man-vercomo select { min-width: 160px; }
+
+.man-sumario input[type="search"] { margin-bottom: .8rem; }
+.man-indice { margin: 0; padding-left: 1.3rem; columns: 2; column-gap: 2rem; }
+.man-indice li { margin: .3rem 0; break-inside: avoid; }
+.man-indice a { text-decoration: none; color: var(--cor-primaria, #0033A0); font-weight: 500; }
+.man-indice a:hover { text-decoration: underline; }
+.man-indice i { width: 1.1em; color: #94A3B8; }
+
+.man-cap { scroll-margin-top: 1rem; }
+.man-corpo { max-width: 72ch; font-size: .95rem; line-height: 1.65; }
+.man-corpo h3 {
+    font-size: 1.02rem; font-weight: 700; margin: 1.5rem 0 .5rem;
+    padding-bottom: .3rem; border-bottom: 2px solid #EEF2F7;
+}
+.man-corpo h4 { font-size: .92rem; font-weight: 700; margin: 0 0 .3rem; }
+.man-corpo p  { margin: 0 0 .8rem; }
+.man-lead { font-size: 1.05rem; line-height: 1.55; color: #16304F; }
+.man-topo-link { text-decoration: none; }
+
+.man-passos { margin: 0 0 1rem; padding-left: 1.3rem; }
+.man-passos li { margin-bottom: .5rem; }
+.man-lista { margin: 0 0 1rem; padding-left: 1.2rem; }
+.man-lista li { margin-bottom: .45rem; }
+
+/* Tabelas do manual podem ser largas: rolam sozinhas no celular. */
+.man-tabela-wrap { overflow-x: auto; margin: 0 0 1.1rem; max-width: 100%; }
+.man-tabela { font-size: .87rem; min-width: 480px; }
+.man-tabela td { vertical-align: top; }
+
+/* Caixas de destaque */
+.man-nota {
+    background: #EEF4FF; border-left: 4px solid #0033A0; color: #16304F;
+    border-radius: 8px; padding: .8rem .95rem; margin: 1rem 0; font-size: .9rem;
+}
+.man-nota-alerta { background: #FDECEE; border-left-color: #C8102E; color: #7A1220; }
+.man-nota-ok     { background: #ECFAF1; border-left-color: #157347; color: #14532D; }
+
+.man-cards { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); margin: 1rem 0; }
+.man-card {
+    position: relative; background: #F8FAFC; border: 1px solid #E6EAF0;
+    border-radius: 10px; padding: .85rem .9rem; font-size: .88rem;
+}
+.man-card p { margin: 0; }
+.man-card-n {
+    position: absolute; top: -10px; right: 10px;
+    background: #0033A0; color: #fff; font-weight: 800; font-size: .78rem;
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* Ilustracoes */
+.man-fig { margin: 1.2rem 0; max-width: 100%; }
+.man-svg {
+    width: 100%; height: auto; background: #fff;
+    border: 1px solid #E6EAF0; border-radius: 10px; padding: .5rem;
+}
+.man-fig figcaption {
+    font-size: .83rem; color: #64748B; margin-top: .45rem; line-height: 1.5;
+}
+
+/* Perguntas frequentes */
+.man-faq details {
+    border: 1px solid #E6EAF0; border-radius: 8px;
+    padding: .6rem .8rem; margin-bottom: .5rem; background: #fff;
+}
+.man-faq details[open] { border-color: #0033A0; }
+.man-faq summary {
+    cursor: pointer; font-weight: 600; font-size: .93rem; list-style: none;
+}
+.man-faq summary::-webkit-details-marker { display: none; }
+.man-faq summary::before { content: '▸ '; color: #0033A0; }
+.man-faq details[open] summary::before { content: '▾ '; }
+.man-faq details p { margin: .55rem 0 0; font-size: .9rem; }
+
+@media (max-width: 720px) {
+    .man-indice { columns: 1; }
+}
+@media print {
+    .man-topo .flex, .man-vercomo, .man-sumario input, .man-topo-link { display: none !important; }
+    .man-cap { break-inside: avoid; border: 0; box-shadow: none; }
+    .man-faq details { break-inside: avoid; }
+    .man-faq details:not([open]) > *:not(summary) { display: block; }
+}
+
+/* =====================================================================
+   REFINO VISUAL v2.6  ·  10/09/2026  ·  Designi Alequizao
+   Camada de acabamento aplicada a TODAS as telas do sistema:
+   toque mais leve, hierarquia clara de botoes, tabelas legiveis e
+   respostas de toque no celular. So sobrescreve o que ja existia.
+   ===================================================================== */
+
+/* ---- Conforto de leitura -------------------------------------------- */
+body { line-height: 1.55; letter-spacing: -.005em; }
+.al-page-title { letter-spacing: -.02em; }
+p { margin-block: .55rem; }
+.small { line-height: 1.5; }
+
+/* ---- Cards: sombra unica, respiro maior, reacao suave --------------- */
+.al-card {
+    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 14px rgba(16,24,40,.05);
+    border-radius: 14px;
+    transition: box-shadow .18s ease, transform .18s ease;
+}
+.al-card:hover { box-shadow: 0 2px 4px rgba(16,24,40,.05), 0 10px 26px rgba(16,24,40,.07); }
+.al-card-header { align-items: center; gap: .6rem; }
+.al-card-title { letter-spacing: -.01em; }
+/* Cartao "clicavel" inteiro (usado na lista de relatorios) */
+.al-card.al-click:hover { transform: translateY(-2px); }
+
+/* ---- Botoes: uma regra so ------------------------------------------
+   Primario  = a acao principal do bloco (azul cheio)
+   Outline   = acao alternativa da MESMA area
+   Secundario/acao = acao neutra (imprimir, voltar, cancelar)
+   Nunca dois primarios lado a lado.                                    */
+.btn-al {
+    min-height: 40px;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s ease, border-color .15s ease, transform .12s ease, box-shadow .15s ease;
+}
+.btn-al:hover { transform: none; }
+.btn-al:active { transform: scale(.97); }
+.btn-al:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.35);
+}
+.btn-al-primary { box-shadow: 0 1px 2px rgba(37,99,235,.25); }
+.btn-al-primary:hover { box-shadow: 0 3px 10px rgba(37,99,235,.28); }
+.btn-al-outline { background: #fff; }
+.btn-sm { min-height: 34px; padding: .34rem .8rem; }
+.btn-al i { font-size: .95em; }
+
+/* ---- Campos: altura igual e foco visivel ---------------------------- */
+.al-input, .al-select, .al-textarea {
+    min-height: 40px;
+    border-radius: 10px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.al-input:focus, .al-select:focus, .al-textarea:focus {
+    box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+.al-form-group label { letter-spacing: .01em; }
+.al-form-row { gap: .8rem; }
+
+/* ---- Tabelas: cabecalho fixo, zebra discreta, numeros alinhados ----- */
+.al-table thead th {
+    position: sticky; top: 0; z-index: 2;
+    background: #fafbfc;
+    letter-spacing: .02em;
+}
+.al-table tbody tr:nth-child(even) { background: #fcfdfe; }
+.al-table tbody tr:hover { background: #f2f7ff; }
+.al-table tbody td { padding-block: .6rem; }
+.al-table td[style*="text-align:center"], .al-table th[style*="text-align:center"] {
+    font-variant-numeric: tabular-nums;
+}
+/* Rolagem horizontal com pista visivel de que ha mais conteudo */
+.al-table-wrap {
+    border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+.al-table-wrap::-webkit-scrollbar { height: 8px; }
+.al-table-wrap::-webkit-scrollbar-thumb { background: #d8dce3; border-radius: 8px; }
+
+/* ---- Barra de progresso -------------------------------------------- */
+.al-progress { border-radius: 999px; overflow: hidden; }
+.al-progress-bar { border-radius: 999px; }
+
+/* ---- Blocos que abrem ao clicar (filtros dentro dos cards) ---------- */
+details.al-abre { margin-top: .2rem; }
+details.al-abre > summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    font-size: .86rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+    padding: .4rem .75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    background: #fff;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s ease, border-color .15s ease;
+}
+details.al-abre > summary::-webkit-details-marker { display: none; }
+details.al-abre > summary:hover { background: #eef4ff; border-color: var(--cor-primaria); }
+details.al-abre > summary::after {
+    content: "\f078"; /* chevron-down */
+    font-family: "Font Awesome 6 Free"; font-weight: 900;
+    font-size: .7rem; transition: transform .2s ease;
+}
+details.al-abre[open] > summary::after { transform: rotate(180deg); }
+details.al-abre[open] > summary { background: #eef4ff; border-color: var(--cor-primaria); }
+details.al-abre > .al-abre-corpo {
+    margin-top: .9rem;
+    padding-top: .9rem;
+    border-top: 1px dashed var(--cor-borda);
+    animation: alAbre .18s ease;
+}
+@keyframes alAbre { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ---- Selo de novidade (usar com parcimonia: 1 ou 2 por tela) -------- */
+.al-selo-novo {
+    background: var(--cor-primaria);
+    color: #fff;
+    font-size: .66rem;
+    font-weight: 700;
+    padding: .16rem .5rem;
+    border-radius: 999px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+/* ---- Busca rapida no topo de uma lista de blocos -------------------- */
+.al-busca-rapida {
+    position: relative;
+    margin-bottom: 1rem;
+}
+.al-busca-rapida i {
+    position: absolute; left: .9rem; top: 50%; transform: translateY(-50%);
+    color: var(--cor-texto-sec); pointer-events: none;
+}
+.al-busca-rapida input {
+    width: 100%; padding-left: 2.4rem;
+}
+
+/* ---- Toque e movimento ---------------------------------------------- */
+a, button, summary, .al-card { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 880px) {
+    .btn-al { min-height: 44px; }          /* alvo de toque confortavel */
+    .al-input, .al-select { min-height: 44px; font-size: 16px; } /* 16px evita zoom no iOS */
+    .al-card { padding: 1rem; border-radius: 12px; }
+    .al-page-title { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+/* ---- Impressao: so o conteudo ---------------------------------------- */
+@media print {
+    .al-sidebar, .al-topbar, .btn-al, .al-busca-rapida, details.al-abre > summary { display: none !important; }
+    .al-content { margin: 0 !important; padding: 0 !important; }
+    .al-card { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; }
+    details.al-abre > .al-abre-corpo { display: none !important; }
+}
+
+/* =====================================================================
+   APARENCIA iOS v2.7  ·  10/09/2026
+   Deixa TODAS as telas com cara de aplicativo do iPhone, mantendo as
+   classes .al-* existentes (nenhuma view precisou mudar):
+     - tipografia do sistema (San Francisco no iPhone/Mac)
+     - fundo cinza iOS, cards "inset grouped" com canto 16px
+     - barras translucidas com desfoque (efeito vidro)
+     - controles com toque de 44px, resposta de pressao (scale/opacity)
+     - barra de abas inferior no celular, respeitando a safe area
+   ===================================================================== */
+
+:root {
+    /* Paleta do sistema iOS (light) */
+    --ios-azul:      #007AFF;
+    --ios-azul-esc:  #0062CC;
+    --ios-verde:     #34C759;
+    --ios-vermelho:  #FF3B30;
+    --ios-laranja:   #FF9500;
+    --ios-cinza-bg:  #F2F2F7;   /* fundo agrupado */
+    --ios-cinza-2:   #E5E5EA;
+    --ios-rotulo:    #1C1C1E;
+    --ios-rotulo-2:  #8E8E93;   /* secundario */
+    --ios-linha:     rgba(60,60,67,.29);  /* hairline separator */
+    --ios-preenche:  rgba(118,118,128,.12); /* fundo de campo */
+    --ios-raio:      16px;
+    --ios-raio-p:    12px;
+
+    /* Reaproveita os nomes ja usados pelas views */
+    --cor-primaria:   var(--ios-azul);
+    --cor-primaria-d: var(--ios-azul-esc);
+    --cor-fundo:      var(--ios-cinza-bg);
+    --cor-texto:      var(--ios-rotulo);
+    --cor-texto-sec:  var(--ios-rotulo-2);
+    --cor-borda:      var(--ios-linha);
+    --raio:           var(--ios-raio);
+    --al-azul:        var(--ios-azul);
+    --al-sucesso:     #248A3D;
+    --al-erro:        var(--ios-vermelho);
+    --al-amarelo:     var(--ios-laranja);
+}
+
+/* ---- Tipografia do sistema ------------------------------------------ */
+body, .btn-al, .al-input, .al-select, .al-textarea, button, input, select, textarea {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+                 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+body { -webkit-font-smoothing: antialiased; letter-spacing: -.01em; }
+
+/* Titulo grande, como o "Large Title" do iOS */
+.al-page-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -.035em;
+    padding-left: 0;
+    border-left: none;
+    margin-bottom: 1rem;
+}
+.al-page-title::before { display: none; }
+
+/* ---- Barras translucidas (efeito vidro) ----------------------------- */
+.al-topbar {
+    background: rgba(255,255,255,.72);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: .5px solid var(--ios-linha);
+    padding-top: calc(.9rem + env(safe-area-inset-top));
+}
+.al-topbar-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em; }
+.al-sidebar {
+    background: rgba(255,255,255,.86);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
+    border-right: .5px solid var(--ios-linha);
+}
+.al-menu a { border-radius: 10px; font-weight: 500; }
+.al-menu a.active { box-shadow: 0 2px 8px rgba(0,122,255,.3); }
+
+/* ---- Cards no estilo "inset grouped" -------------------------------- */
+.al-card {
+    border-radius: var(--ios-raio);
+    border: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.al-card:hover { box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.al-card-header { border-bottom: none; }
+.al-stat { border-radius: var(--ios-raio); }
+
+/* ---- Botoes iOS ------------------------------------------------------ */
+.btn-al {
+    border-radius: var(--ios-raio-p);
+    font-weight: 600;
+    letter-spacing: -.01em;
+    border-width: 0;
+    transition: opacity .12s ease, transform .12s ease, background .15s ease;
+}
+.btn-al:active { opacity: .55; transform: scale(.96); }
+.btn-al-primary { background: var(--ios-azul); color: #fff; box-shadow: none; }
+.btn-al-primary:hover { background: var(--ios-azul-esc); box-shadow: none; }
+.btn-al-outline {
+    background: var(--ios-preenche);
+    color: var(--ios-azul);
+    border: none;
+}
+.btn-al-outline:hover { background: rgba(0,122,255,.12); color: var(--ios-azul); }
+.btn-al-secondary, .btn-acao { background: var(--ios-rotulo); }
+.btn-al-danger { background: var(--ios-preenche); color: var(--ios-vermelho); border: none; }
+.btn-al-danger:hover { background: rgba(255,59,48,.12); color: var(--ios-vermelho); }
+.btn-sm { border-radius: 10px; }
+
+/* ---- Campos: fundo preenchido, sem borda dura ----------------------- */
+.al-input, .al-select, .al-textarea {
+    background: var(--ios-preenche);
+    border: none;
+    border-radius: var(--ios-raio-p);
+    color: var(--ios-rotulo);
+}
+.al-input:focus, .al-select:focus, .al-textarea:focus {
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(0,122,255,.22);
+}
+.al-input::placeholder { color: var(--ios-rotulo-2); }
+.al-form-group label {
+    font-size: .78rem; font-weight: 600; color: var(--ios-rotulo-2);
+    text-transform: none; letter-spacing: 0;
+}
+
+/* Busca com cara de iOS (campo pill cinza) */
+.al-busca-rapida input {
+    background: var(--ios-preenche);
+    border: none;
+    border-radius: 999px;
+    height: 40px;
+}
+.al-busca-rapida input:focus { background: #fff; }
+
+/* ---- Listas e tabelas: separador hairline --------------------------- */
+.al-table { border-radius: var(--ios-raio); overflow: hidden; }
+.al-table thead th {
+    background: transparent;
+    color: var(--ios-rotulo-2);
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    border-bottom: .5px solid var(--ios-linha);
+}
+.al-table tbody td { border-bottom: .5px solid var(--ios-linha); }
+.al-table tbody tr:nth-child(even) { background: transparent; }
+.al-table tbody tr:hover { background: rgba(0,122,255,.05); }
+.al-table tbody tr:last-child td { border-bottom: none; }
+
+/* ---- Pilulas de status (iOS usa fundo suave + texto forte) ---------- */
+.al-status, .al-tipo, .al-selo-novo { border-radius: 999px; font-weight: 600; }
+.al-status.confirmado { background: rgba(52,199,89,.16);  color: #248A3D; }
+.al-status.indeciso   { background: rgba(255,149,0,.18);  color: #B25000; }
+.al-status.nao_apto   { background: rgba(255,59,48,.16);  color: #C4271E; }
+
+/* ---- Blocos que abrem (viram "linha de lista" clicavel) ------------- */
+details.al-abre > summary {
+    background: var(--ios-preenche);
+    border: none;
+    color: var(--ios-azul);
+    border-radius: 999px;
+}
+details.al-abre > summary:hover,
+details.al-abre[open] > summary { background: rgba(0,122,255,.12); border: none; }
+details.al-abre > .al-abre-corpo { border-top: .5px solid var(--ios-linha); }
+
+/* ---- Flash como "banner" iOS ---------------------------------------- */
+.al-flash { border-radius: var(--ios-raio-p); border-left: none; font-weight: 500; }
+
+/* =====================================================================
+   BARRA DE ABAS (celular) - substitui o menu no polegar do usuario
+   Z-INDEX: sidebar 1030 > backdrop 1025 > tab bar 1020
+   ===================================================================== */
+.ios-tabbar { display: none; }
+@media (max-width: 768px) {
+    .ios-tabbar {
+        display: flex;
+        position: fixed; left: 0; right: 0; bottom: 0;
+        z-index: 1020;
+        background: rgba(255,255,255,.82);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+        border-top: .5px solid var(--ios-linha);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .ios-tabbar a, .ios-tabbar button {
+        flex: 1;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 2px;
+        background: none; border: 0; cursor: pointer;
+        color: var(--ios-rotulo-2);
+        font-size: .62rem; font-weight: 500;
+        text-decoration: none;
+        padding: 4px 2px;
+        min-height: 46px;
+        -webkit-tap-highlight-color: transparent;
+        transition: color .15s ease, transform .12s ease;
+    }
+    .ios-tabbar a i, .ios-tabbar button i { font-size: 1.18rem; }
+    .ios-tabbar a:active, .ios-tabbar button:active { transform: scale(.9); }
+    .ios-tabbar a.ativo { color: var(--ios-azul); }
+    .ios-tabbar a:hover { text-decoration: none; }
+
+    /* espaco para a barra nao cobrir o conteudo nem o rodape */
+    .al-main { padding-bottom: 84px; }
+    body > footer, .al-content > footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+    /* o menu lateral e o veu precisam cobrir a barra de abas */
+    .al-sidebar { z-index: 1030; padding-top: env(safe-area-inset-top); }
+    .al-nav-backdrop { z-index: 1025; }
+    .al-sidebar-foot { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+
+    /* cartoes encostados nas bordas, como a lista agrupada do iOS */
+    .al-card { border-radius: 14px; }
+    .al-page-title { font-size: 1.5rem; }
+}
+
+/* ---- Rolagem com inercia e sem realce de toque ---------------------- */
+html { -webkit-text-size-adjust: 100%; }
+body { overscroll-behavior-y: none; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+
+/* ---- Modo escuro do iPhone ------------------------------------------ */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ios-cinza-bg: #000000;
+        --ios-rotulo:   #F2F2F7;
+        --ios-rotulo-2: #98989F;
+        --ios-linha:    rgba(84,84,88,.65);
+        --ios-preenche: rgba(118,118,128,.24);
+        --cor-card:     #1C1C1E;
+    }
+    body { background: var(--ios-cinza-bg); color: var(--ios-rotulo); }
+    .al-card, .al-stat { background: #1C1C1E; }
+    .al-topbar   { background: rgba(28,28,30,.72); }
+    .al-sidebar  { background: rgba(28,28,30,.86); }
+    .ios-tabbar  { background: rgba(28,28,30,.86); }
+    .al-table tbody tr:hover { background: rgba(0,122,255,.14); }
+    .al-input, .al-select, .al-textarea { color: var(--ios-rotulo); }
+    .al-input:focus, .al-select:focus, .al-textarea:focus { background: #2C2C2E; }
+}
+
+/* =====================================================================
+   AJUSTES DE CELULAR v2.6.1  ·  10/09/2026
+   Tela cheia (PWA instalado), alvos de toque e correcoes apontadas no
+   teste no iPhone.
+   ===================================================================== */
+
+/* ---- Modo tela cheia / aplicativo instalado ------------------------- */
+@media (display-mode: fullscreen), (display-mode: standalone) {
+    /* Com a barra de status translucida do iOS o conteudo sobe ate o topo:
+       a barra superior precisa reservar esse espaco. */
+    .al-topbar { padding-top: calc(.9rem + env(safe-area-inset-top, 20px)); }
+    .al-sidebar { padding-top: env(safe-area-inset-top, 20px); }
+    body { min-height: 100svh; }
+    /* Sem barra do navegador, o rodape do site vira so uma linha discreta */
+    .al-content > footer, body > footer { padding-block: .8rem; }
+}
+
+/* Altura real da janela no celular (evita o "pulo" da barra do Safari) */
+@media (max-width: 768px) {
+    .al-content { min-height: 100svh; }
+}
+
+/* ---- Toque: nada com menos de 34px, sem zoom por duplo toque -------- */
+@media (max-width: 768px) {
+    a, button, summary, label, input, select, .apt-toggle, .al-status {
+        touch-action: manipulation;
+    }
+    /* controles dentro de tabelas ficavam pequenos demais para o dedo */
+    .al-table a, .al-table button, .al-table .apt-toggle, .al-table .al-status {
+        display: inline-flex; align-items: center;
+        min-height: 34px; padding-block: .25rem;
+    }
+    .pg-meta-in { min-height: 38px; width: 76px; font-size: 16px; }
+    .al-table .actions .btn-al { min-height: 38px; }
+    /* linhas mais espacadas: dedo acerta a linha certa */
+    .al-table tbody td { padding-block: .7rem; }
+}
+
+/* ---- Nada fica embaixo da barra de abas ----------------------------- */
+@media (max-width: 768px) {
+    .al-main { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+    /* barra de acoes que alguns relatorios fixam no rodape */
+    .al-acoes-fixas, .pg-topo.fixo { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+
+/* ---- Tabelas largas: pista de rolagem visivel ----------------------- */
+@media (max-width: 768px) {
+    .al-table-wrap {
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        background:
+            linear-gradient(to right, var(--cor-card) 30%, rgba(255,255,255,0)),
+            linear-gradient(to right, rgba(255,255,255,0), var(--cor-card) 70%) 100% 0,
+            radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.12), rgba(0,0,0,0)),
+            radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.12), rgba(0,0,0,0)) 100% 0;
+        background-repeat: no-repeat;
+        background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+        background-attachment: local, local, scroll, scroll;
+    }
+}
+
+/* ---- Cabecalho de pagina com botoes: empilha no celular ------------- */
+@media (max-width: 700px) {
+    .flex-between { flex-wrap: wrap; }
+    .al-page-title { width: 100%; }
+}
+
+/* ---- Alvos de toque que sobraram pequenos (teste no iPhone) --------- */
+@media (max-width: 768px) {
+    /* botao "x" de fechar: aviso de instalar app e modais do eleitor */
+    .al-pwa-close, .al-modal-x {
+        min-width: 40px; min-height: 40px;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 1.4rem; line-height: 1; border-radius: 999px;
+    }
+    /* telefones e e-mails clicaveis (agenda dos fiscais) */
+    a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"] {
+        display: inline-flex; align-items: center; gap: .3rem;
+        min-height: 36px; padding-block: .2rem;
+    }
+    /* imagem de exemplo ainda nao carregada nao pode virar um link de 2px */
+    .rel-exemplo img { min-height: 120px; background: var(--ios-preenche); }
+}

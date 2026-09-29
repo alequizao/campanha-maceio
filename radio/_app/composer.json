@@ -1,0 +1,11 @@
+{
+    "name": "campanhamaceio/radio",
+    "description": "Rádio PTT da campanha (WebSocket Ratchet)",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "cboden/ratchet": "^0.4.4"
+    },
+    "autoload": { "psr-4": { "Radio\\": "classes/" } },
+    "config": { "optimize-autoloader": true, "sort-packages": true }
+}

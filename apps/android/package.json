@@ -1,0 +1,23 @@
+{
+  "name": "campanha-al-android",
+  "version": "1.0.0",
+  "description": "App Android (Capacitor) do Sistema de Campanha Alagoas",
+  "private": true,
+  "scripts": {
+    "preinstall": "echo 'Capacitor wrapper para Android - rode npm install em maquina com JDK 17 e Android SDK'",
+    "add": "npx cap add android",
+    "sync": "npx cap sync android",
+    "open": "npx cap open android",
+    "build:debug": "cd android && ./gradlew assembleDebug",
+    "build:release": "cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/splash-screen": "^6.0.2",
+    "@capacitor/status-bar": "^6.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

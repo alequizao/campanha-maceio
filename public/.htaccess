@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Se o arquivo/diretorio existir, serve normalmente
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Redireciona tudo para index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Bloqueia listagem de diretorio
+Options -Indexes
+
+# Userscript (Tampermonkey): precisa vir como javascript E com charset
+# declarado, senao o navegador tenta baixar como arquivo ou le os acentos
+# errado e a instalacao falha.
+<IfModule mod_mime.c>
+    AddType application/javascript .js
+    AddCharset UTF-8 .js
+</IfModule>

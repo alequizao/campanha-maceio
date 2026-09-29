@@ -1,0 +1,7 @@
+# campanhamaceio.com/gil -> walkie-talkie do alequizao.com (pedido 2026-09-28)
+# Leva junto o resto do caminho e a query (/gil/x?y -> /walkietalkie/x?y). 302 para poder mudar depois.
+<IfModule mod_headers.c>
+    Header always set Cache-Control "no-store"
+</IfModule>
+RewriteEngine On
+RewriteRule ^(.*)$ https://alequizao.com/walkietalkie/$1 [R=302,L,QSA]

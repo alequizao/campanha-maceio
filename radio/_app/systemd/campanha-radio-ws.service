@@ -1,0 +1,25 @@
+# /etc/systemd/system/campanha-radio-ws.service
+# Rádio da campanha (campanhamaceio.com/radio) — WebSocket Ratchet na 127.0.0.1:3230
+# Proxy: wss://campanhamaceio.com/radio-ws (Apache, extension/campanhamaceio.com/radio-ws.conf)
+[Unit]
+Description=Radio Campanha WebSocket (campanhamaceio.com/radio)
+After=network.target mysqld.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www
+Group=www
+WorkingDirectory=/www/wwwroot/campanhamaceio.com/radio/_app
+ExecStart=/usr/bin/php /www/wwwroot/campanhamaceio.com/radio/_app/websocket/server.php
+Restart=always
+RestartSec=3
+StandardOutput=append:/www/wwwroot/campanhamaceio.com/radio/_app/storage/logs/ws.log
+StandardError=append:/www/wwwroot/campanhamaceio.com/radio/_app/storage/logs/ws.log
+LimitNOFILE=65536
+PrivateTmp=true
+ProtectSystem=full
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
