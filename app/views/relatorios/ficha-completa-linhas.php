@@ -25,7 +25,7 @@ $COL = array_flip($colunas);
 <?php foreach ($linhas as $l):
     $id     = (int)$l[$COL['ID']];
     $atual  = $l['_tse'] ?? null;
-    $cor    = $atual ? ($sitTse[$atual]['cor'] ?? '#666') : '#8a8a8a';
+    $cor    = $atual ? ($sitTse[$atual]['cor'] ?? '#666') : '#5b5b5b';
     $icone  = $atual ? ($sitTse[$atual]['icone'] ?? 'fa-circle') : 'fa-clock';
 ?>
 <tr id="fc-<?= $id ?>" class="fc-linha" data-id="<?= $id ?>" data-tse="<?= Controller::e((string)$atual) ?>" data-bio="<?= Controller::e((string)($l['_bio'] ?? '')) ?>">

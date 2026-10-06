@@ -35,6 +35,7 @@ class EleitorController extends Controller
             'regiao_id'    => $_GET['regiao_id']    ?? '',
             'estadual'     => $_GET['estadual']     ?? '',
             'federal'      => $_GET['federal']      ?? '',
+            'apur'         => $_GET['apur']         ?? '',
         ];
 
         // CAIXA "MOSTRAR EXCLUIDOS"
@@ -57,6 +58,8 @@ class EleitorController extends Controller
 
         $paginacao  = $this->model->listarPaginado($user, $filtros, $pagina, $porPagina);
         $eleitores  = $paginacao['itens'];
+        // Selo da apuracao: balanco da SECAO de cada eleitor da pagina (nao do eleitor).
+        $balancoSecao = $this->model->balancoDasSecoes(array_column($eleitores, 'id'));
         $liderancas = $this->usuarioModel->listarLiderancas($user);
         $delegados  = $this->usuarioModel->listarDelegados();
         $bairros    = (new Bairro())->listar();
@@ -79,6 +82,7 @@ class EleitorController extends Controller
             'secoes'     => $secoes,
             'regioes'    => $regioes,
             'filtros'    => $filtros,
+            'balanco_secao' => $balancoSecao,
             'pesquisas'         => (new Pesquisa())->listar(),
             'pode_ver_excluidos'=> $podeVerExcluidos,
             'ver_excluidos'     => $verExcluidos,

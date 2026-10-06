@@ -64,7 +64,7 @@
                 <input type="text" name="cidade" id="cidade" class="al-input"
                        value="<?= Controller::e($registro['cidade'] ?? 'Maceio') ?>"
                        readonly
-                       style="background:#f1f3f5; cursor:not-allowed;">
+                       style="background:#f1f3f5; color:#4b5563; cursor:not-allowed;">
             </div>
             <div class="al-form-group">
                 <label>Bairro</label>
@@ -113,13 +113,13 @@
                        value="<?= Controller::e($registro['local_votacao'] ?? '') ?>"
                        readonly
                        placeholder="Sera preenchido ao informar zona e secao"
-                       style="background:#f1f3f5; cursor:not-allowed;">
+                       style="background:#f1f3f5; color:#4b5563; cursor:not-allowed;">
             </div>
             <div class="al-form-group" style="flex:1;">
                 <label>Eleitores na secao</label>
                 <input type="text" id="qtd_secao" class="al-input" readonly
                        placeholder="-"
-                       style="background:#f1f3f5; cursor:not-allowed;">
+                       style="background:#f1f3f5; color:#4b5563; cursor:not-allowed;">
             </div>
         </div>
 

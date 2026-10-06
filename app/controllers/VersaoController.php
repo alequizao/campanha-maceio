@@ -14,6 +14,7 @@ class VersaoController extends Controller
     {
         $user = $this->requerMaster();
         $model = new Versao();
+        try { $model->sincronizar(); } catch (Throwable $e) { error_log('versoes sync: ' . $e->getMessage()); }
 
         $this->view('versoes/index', [
             'user'    => $user,

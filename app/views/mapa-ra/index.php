@@ -2,7 +2,8 @@
 /* Desenvolvido por @alequizao - WhatsApp 5582988717072 */
 /**
  * Mapa RA - inteligencia politica territorial de Maceio.
- * Variaveis: $usuario, $ras, $total_tse, $total_secoes_tse, $total_cadastros
+ * Variaveis: $usuario, $ras, $total_tse, $total_secoes_tse, $total_cadastros, $apur
+ * (v3.3.0) Modo "Apuracao": votos de Samyra/Andre por local de votacao (TSE) em circulos coloridos pela cobertura.
  *
  * Estrutura:
  *  - Tema claro alinhado com a paleta Alagoas (branco / azul #0033A0 / vermelho #C8102E)
@@ -23,7 +24,7 @@ usort($ras_ordenadas, fn($a,$b) => $b['cadastros'] <=> $a['cadastros']);
     --mra-card:      #ffffff;
     --mra-card-bd:   #e2e6ee;
     --mra-text:      #1f2937;
-    --mra-muted:     #6b7280;
+    --mra-muted:     #4b5563;
     --mra-azul:      var(--al-azul);
     --mra-vermelho:  var(--al-vermelho);
     --mra-shadow:    0 2px 8px rgba(15,23,42,.06);
@@ -134,7 +135,7 @@ usort($ras_ordenadas, fn($a,$b) => $b['cadastros'] <=> $a['cadastros']);
 .mra-card .cod {
     display: inline-flex; align-items: center; justify-content: center;
     width: 32px; height: 32px;
-    background: currentColor;
+    background: linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)), var(--cor, var(--mra-azul));
     color: #fff !important;
     font-weight: 900; font-size: .82rem;
     border-radius: 8px;
@@ -158,7 +159,7 @@ usort($ras_ordenadas, fn($a,$b) => $b['cadastros'] <=> $a['cadastros']);
     gap: .5rem;
 }
 .mra-card .footer .pill {
-    background: #f1f5f9; color: #475569;
+    background: #f1f5f9; color: #334155;
     padding: 3px 8px; border-radius: 999px; font-weight: 600;
     font-size: .7rem;
 }
@@ -235,7 +236,7 @@ body.mra-drawer-open { overflow: hidden; }
 .mra-drawer-header {
     padding: 1.25rem 1.4rem 1.1rem;
     color: #fff;
-    background: linear-gradient(135deg, var(--cor, var(--mra-azul)) 0%, #0F172A 100%);
+    background: linear-gradient(135deg, rgba(0,0,0,.45), rgba(15,23,42,.9)), var(--cor, var(--mra-azul));
     position: relative;
     flex-shrink: 0;
 }
@@ -246,7 +247,7 @@ body.mra-drawer-open { overflow: hidden; }
 .mra-drawer-header h2 {
     margin: .15rem 0 .15rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.5px;
 }
-.mra-drawer-header .eixo { color: rgba(255,255,255,.85); font-size: .85rem; }
+.mra-drawer-header .eixo { color: #fff; font-size: .85rem; }
 .mra-drawer-close {
     position: absolute; top: 10px; right: 10px;
     width: 44px; height: 44px;
@@ -277,7 +278,7 @@ body.mra-drawer-open { overflow: hidden; }
     display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.1;
 }
 .mra-drawer-stats span {
-    font-size: .7rem; color: rgba(255,255,255,.85);
+    font-size: .7rem; color: #fff;
     text-transform: uppercase; letter-spacing: .8px; margin-top: 3px; display: block;
 }
 
@@ -339,6 +340,7 @@ body.mra-drawer-open { overflow: hidden; }
 
 /* ----- LEAFLET OVERRIDES (tile claro) ----- */
 .leaflet-container { background: #eef2f7; font-family: inherit; }
+#mapa-ra .leaflet-tile-pane { filter: grayscale(.55) brightness(1.06) contrast(.92); }
 .leaflet-control-attribution { font-size: .68rem; }
 .mra-label { background: transparent; border: none; box-shadow: none; }
 .mra-label-inner {
@@ -353,14 +355,37 @@ body.mra-drawer-open { overflow: hidden; }
     text-align: center; white-space: nowrap;
 }
 .mra-label-inner .ra-cod {
-    color: var(--mra-muted); font-size: .65rem; display: block;
+    color: var(--mra-muted); font-size: .72rem; display: block;
     letter-spacing: 1px; font-weight: 800;
 }
 .mra-density-tip {
     font-size: .82rem;
 }
 .mra-density-tip strong { font-size: .9rem; }
-.mra-density-tip small { color: #64748b; }
+.mra-density-tip small { color: #4b5563; }
+
+/* ----- MODO APURACAO (votos por local de votacao) ----- */
+.mra-modos { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:0 0 .6rem; }
+.mra-modos .seg { display:inline-flex; border:1px solid var(--mra-card-bd); border-radius:999px; overflow:hidden; background:#fff; }
+.mra-modos .seg button { border:0; background:transparent; padding:.45rem .9rem; font-size:.82rem; font-weight:700; color:var(--mra-muted); cursor:pointer; }
+.mra-modos .seg button.on { background:var(--mra-azul,#0033A0); color:#fff; }
+.mra-modos select { font-size:.82rem; padding:.4rem .6rem; border:1px solid var(--mra-card-bd); border-radius:8px; background:#fff; }
+.mra-apur-ctl { display:none; gap:.5rem; flex-wrap:wrap; align-items:center; }
+.mra-apur-ctl.show { display:inline-flex; }
+.mra-leg-apur { display:none; margin-top:.5rem; padding:.55rem .8rem; background:#fff; border:1px solid var(--mra-card-bd); border-radius:10px; font-size:.8rem; color:var(--mra-text); }
+.mra-leg-apur.show { display:block; }
+.mra-leg-apur .it { display:inline-flex; align-items:center; gap:.3rem; margin-right:.9rem; white-space:nowrap; }
+.mra-leg-apur .dot { width:12px; height:12px; border-radius:50%; display:inline-block; }
+.mra-leg-apur .grad { display:inline-block; width:90px; height:10px; border-radius:6px; background:linear-gradient(90deg,#dbeafe,#1e3a8a); vertical-align:middle; }
+.apur-mini { font-size:.74rem; color:var(--mra-muted); margin:.1rem 0 .35rem; line-height:1.35; }
+.apur-mini b { color:var(--mra-text); }
+.ap-sem { display:inline-block; font-size:.68rem; font-weight:700; padding:.05rem .45rem; border-radius:999px; background:#e5e7eb; color:#374151; }
+.ap-sem.verde{background:#dcfce7;color:#166534;}.ap-sem.amarelo{background:#fef3c7;color:#78350f;}.ap-sem.vermelho{background:#fee2e2;color:#991b1b;}
+.md-apur table { width:100%; border-collapse:collapse; font-size:.8rem; margin-top:.4rem; }
+.md-apur th { text-align:left; font-size:.68rem; text-transform:uppercase; letter-spacing:.3px; color:var(--mra-muted); padding:.25rem .3rem; }
+.md-apur td { padding:.3rem; border-top:1px solid #eef0f3; vertical-align:top; }
+.md-apur td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.md-apur .sub { font-size:.72rem; color:var(--mra-muted); margin:.5rem 0 .1rem; font-weight:700; }
 </style>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -401,6 +426,23 @@ body.mra-drawer-open { overflow: hidden; }
 
     <div class="mra-grid">
         <div>
+            <div class="mra-modos">
+                <div class="seg" role="group" aria-label="Camada do mapa">
+                    <button type="button" id="mra-modo-apur" <?= empty($apur['tem']) ? 'disabled title="Sem dados de apuração importados"' : '' ?>>Apuração (local de votação)</button>
+                    <button type="button" id="mra-modo-cad">Cadastros (bairro)</button>
+                </div>
+                <span class="mra-apur-ctl" id="mra-apur-ctl">
+                    <select id="mra-cand" aria-label="Candidato">
+                        <option value="6">Samyra (Dep. Federal)</option>
+                        <option value="7">André (Dep. Estadual)</option>
+                    </select>
+                    <select id="mra-metr" aria-label="O que pintar">
+                        <option value="cob">Cor: cobertura dos cadastrados</option>
+                        <option value="votos">Cor: votos</option>
+                        <option value="pct">Cor: % dos votos válidos</option>
+                    </select>
+                </span>
+            </div>
             <div class="mra-mapa-rel">
                 <div id="mapa-ra"></div>
                 <div id="mra-toggle" class="mra-toggle on" title="Mostrar/ocultar densidade de eleitores">
@@ -408,7 +450,8 @@ body.mra-drawer-open { overflow: hidden; }
                     <span>Densidade de eleitores</span>
                 </div>
             </div>
-            <div class="mra-leg">
+            <div class="mra-leg-apur" id="mra-leg-apur"></div>
+            <div class="mra-leg" id="mra-leg-cad">
                 <strong style="color:var(--mra-azul);">Como ler:</strong>
                 cada círculo do mapa representa um bairro. Quando a densidade está ativa, o tamanho do círculo é proporcional à quantidade de eleitores cadastrados na campanha (somados por bairro). Sem geolocalização exata por endereço — a precisão é a nível de bairro.
             </div>
@@ -416,7 +459,7 @@ body.mra-drawer-open { overflow: hidden; }
         <aside class="mra-side">
             <?php foreach ($ras_ordenadas as $ra): ?>
                 <div class="mra-card" data-ra="<?= (int)$ra['id'] ?>"
-                     style="color: <?= htmlspecialchars($ra['cor']) ?>;">
+                     style="--cor: <?= htmlspecialchars($ra['cor']) ?>; color: <?= htmlspecialchars($ra['cor']) ?>;">
                     <div class="cab">
                         <div style="display:flex; align-items:center; gap:.65rem;">
                             <span class="cod"><?= (int)$ra['id'] ?></span>
@@ -430,6 +473,12 @@ body.mra-drawer-open { overflow: hidden; }
                         <?= implode(' &middot; ',
                             array_map(fn($b) => htmlspecialchars($b['nome']), $ra['bairros'])) ?>
                     </div>
+                    <?php $ap = $apur['ras'][$ra['id']] ?? null; if ($ap): $cb = $ap['cad'] > 0 ? $ap['cob6'] / $ap['cad'] : null; $cb7 = $ap['cad'] > 0 ? $ap['cob7'] / $ap['cad'] : null; ?>
+                    <div class="apur-mini">
+                        Apuração: Samyra <b><?= number_format($ap['v6'], 0, ',', '.') ?></b> · André <b><?= number_format($ap['v7'], 0, ',', '.') ?></b>
+                        · cobertura <b><?= $cb === null ? '—' : round($cb * 100) . '%' ?></b> / <b><?= $cb7 === null ? '—' : round($cb7 * 100) . '%' ?></b>
+                    </div>
+                    <?php endif; ?>
                     <div class="footer">
                         <span class="pill"><?= htmlspecialchars($ra['prioridade']) ?></span>
                         <span class="qtd">
@@ -464,6 +513,10 @@ body.mra-drawer-open { overflow: hidden; }
         </div>
     </div>
     <div class="mra-drawer-body">
+        <div class="mra-bloco md-apur">
+            <h4>Apuração do TSE na região</h4>
+            <div id="md-apur"></div>
+        </div>
         <div class="mra-bloco">
             <h4>Bairros que compõem</h4>
             <div class="mra-bairros-chips" id="md-bairros"></div>
@@ -507,10 +560,11 @@ body.mra-drawer-open { overflow: hidden; }
         scrollWheelZoom: true,
     });
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    // Mapa-base: OpenStreetMap (sem chave). O CARTO passou a devolver so a imagem "API KEY REQUIRED"
+    // (corrigido na v3.3.0); o filtro CSS deixa o fundo mais claro para os circulos aparecerem.
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        subdomains: 'abcd',
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
     }).addTo(map);
 
     // ---- Camadas por RA (centroide + linhas + label + bairros pequenos) ----
@@ -586,7 +640,7 @@ body.mra-drawer-open { overflow: hidden; }
                      + '<strong>' + t.toLocaleString('pt-BR') + '</strong> cadastrados<br>'
                      + '<small>'
                      + '<span style="color:#1B7E34;">&#10003; ' + (b.confirmado||0) + '</span> &middot; '
-                     + '<span style="color:#8a6d00;">? ' + (b.indeciso||0) + '</span> &middot; '
+                     + '<span style="color:#7a5f00;">? ' + (b.indeciso||0) + '</span> &middot; '
                      + '<span style="color:#C8102E;">&#10007; ' + (b.nao_apto||0) + '</span>'
                      + '</small></div>';
             c.bindTooltip(html, { direction: 'top', offset: [0, -6], sticky: true });
@@ -609,6 +663,141 @@ body.mra-drawer-open { overflow: hidden; }
         if (on) densidadeLayer.addTo(map);
         else map.removeLayer(densidadeLayer);
     });
+
+    // =====================================================================
+    // MODO APURACAO: votos por LOCAL DE VOTACAO (boletim de urna do TSE).
+    // E onde se vota, nao onde o eleitor mora. Cobertura = cadastrados "cobertos"
+    // pelos votos, secao a secao (estimativa por local; nunca por pessoa).
+    // =====================================================================
+    var APUR = <?= json_encode($apur, JSON_UNESCAPED_UNICODE) ?>;
+    var NOMES = { '6': 'Samyra', '7': 'André' };
+    var apurLayer = L.layerGroup();
+    var modoAtual = null;
+    var elApurCtl = document.getElementById('mra-apur-ctl');
+    var elLegApur = document.getElementById('mra-leg-apur');
+    var elLegCad  = document.getElementById('mra-leg-cad');
+    var selCand = document.getElementById('mra-cand');
+    var selMetr = document.getElementById('mra-metr');
+    var btnApur = document.getElementById('mra-modo-apur');
+    var btnCad  = document.getElementById('mra-modo-cad');
+
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function fmt(n) { return Math.round(n || 0).toLocaleString('pt-BR'); }
+    function pc(a, b) { return b > 0 ? (a * 100 / b).toFixed(1).replace('.', ',') + '%' : '—'; }
+    function pick(o, c, k) { return o[k + c]; }                       // v6/v7, val6/val7, cob6/cob7
+    function cobRatio(o, c) { return o.cad > 0 ? pick(o, c, 'cob') / o.cad : null; }
+    function semaforo(r) {                                             // [classe, cor, rotulo]
+        if (r === null) return ['', '#94a3b8', 'sem cadastrados'];
+        if (r >= 0.8) return ['verde', '#16a34a', 'bom'];
+        if (r >= 0.5) return ['amarelo', '#eab308', 'atenção'];
+        return ['vermelho', '#dc2626', 'baixo'];
+    }
+    function badge(r) {
+        var s = semaforo(r);
+        return '<span class="ap-sem ' + s[0] + '">' + (r === null ? '—' : Math.round(r * 100) + '% · ' + s[2]) + '</span>';
+    }
+    function escala(t) {                                               // 0..1 -> azul claro..escuro
+        t = Math.max(0, Math.min(1, t));
+        var a = [219, 234, 254], b = [30, 58, 138];
+        return 'rgb(' + a.map(function (x, i) { return Math.round(x + (b[i] - x) * t); }).join(',') + ')';
+    }
+
+    function desenharApuracao() {
+        apurLayer.clearLayers();
+        if (!APUR.tem) return;
+        var c = selCand.value, m = selMetr.value;
+        var maxV = 1, maxCad = 1, maxP = 0.0001;
+        APUR.locais.forEach(function (l) {
+            maxV = Math.max(maxV, pick(l, c, 'v')); maxCad = Math.max(maxCad, l.cad);
+            var val = pick(l, c, 'val'); if (val > 0) maxP = Math.max(maxP, pick(l, c, 'v') / val);
+        });
+        APUR.locais.forEach(function (l) {
+            var v = pick(l, c, 'v'), val = pick(l, c, 'val'), r = cobRatio(l, c), cor, raio;
+            if (m === 'cob') { cor = semaforo(r)[1]; raio = 5 + Math.sqrt(l.cad / maxCad) * 17; }
+            else if (m === 'votos') { cor = escala(Math.sqrt(v / maxV)); raio = 5 + Math.sqrt(v / maxV) * 17; }
+            else { cor = escala(Math.sqrt((val > 0 ? v / val : 0) / maxP)); raio = 5 + Math.sqrt(v / maxV) * 17; }
+            var circ = L.circleMarker([l.lat, l.lng], { radius: raio, color: '#fff', weight: 1.5, fillColor: cor, fillOpacity: 0.78 });
+            var o = c === '6' ? '7' : '6';
+            var html = '<div class="mra-density-tip"><strong>' + esc(l.nome) + '</strong><br>'
+                + '<small>' + esc(l.end) + ' · ' + esc(l.bairro) + '</small><br>'
+                + '<small>' + l.secoes + ' seção(ões) · ' + fmt(l.comp) + ' compareceram de ' + fmt(l.aptos) + '</small><br>'
+                + '<strong>' + NOMES[c] + ': ' + fmt(v) + ' voto(s)</strong> <small>(' + pc(v, val) + ' dos válidos)</small><br>'
+                + '<small>' + NOMES[o] + ': ' + fmt(pick(l, o, 'v')) + ' voto(s)</small><br>'
+                + '<small>' + fmt(l.cad) + ' cadastrado(s) da campanha · cobertura ' + (r === null ? '—' : Math.round(r * 100) + '%') + '</small>'
+                + '<br><small style="color:#64748b">Balanço do LOCAL — não é o voto de ninguém.</small></div>';
+            circ.bindTooltip(html, { direction: 'top', offset: [0, -6], sticky: true });
+            circ.on('click', function () { abrirRa(l.ra); });
+            apurLayer.addLayer(circ);
+        });
+        legendaApuracao();
+    }
+
+    function legendaApuracao() {
+        var c = selCand.value, m = selMetr.value, h;
+        if (m === 'cob') {
+            h = '<span class="it"><span class="dot" style="background:#16a34a"></span>cobertura ≥ 80%</span>'
+              + '<span class="it"><span class="dot" style="background:#eab308"></span>50–80%</span>'
+              + '<span class="it"><span class="dot" style="background:#dc2626"></span>&lt; 50%</span>'
+              + '<span class="it"><span class="dot" style="background:#94a3b8"></span>sem cadastrados</span><br>'
+              + '<small>Cada círculo é um <strong>local de votação</strong> de Maceió; o tamanho é a quantidade de <strong>cadastrados</strong> da campanha nele. '
+              + 'Cobertura = votos de ' + NOMES[c] + ' ÷ cadastrados, seção a seção. Círculo grande e vermelho = muitos cadastrados e poucos votos.</small>';
+        } else {
+            h = '<span class="it">menos <span class="grad"></span> mais</span><br>'
+              + '<small>Cada círculo é um <strong>local de votação</strong>; tamanho e cor mostram ' + (m === 'votos' ? 'os votos' : 'o % dos votos válidos') + ' de ' + NOMES[c] + '.</small>';
+        }
+        h += '<br><small>Votos do boletim de urna do TSE (' + fmt(APUR.total.secoes) + ' seções em ' + fmt(APUR.total.locais) + ' locais)'
+           + (APUR.pendentes ? ' — faltam ' + APUR.pendentes + ' seção(ões) sem boletim' : '') + '. É onde o eleitor <em>vota</em>, não onde mora.</small>';
+        elLegApur.innerHTML = h;
+    }
+
+    function setModo(m) {
+        if (m === 'apur' && !APUR.tem) m = 'cad';
+        modoAtual = m;
+        var apur = m === 'apur';
+        btnApur.classList.toggle('on', apur); btnCad.classList.toggle('on', !apur);
+        elApurCtl.classList.toggle('show', apur); elLegApur.classList.toggle('show', apur);
+        elLegCad.style.display = apur ? 'none' : '';
+        toggleEl.style.display = apur ? 'none' : '';
+        if (apur) {
+            map.removeLayer(densidadeLayer);
+            desenharApuracao();
+            apurLayer.addTo(map);
+        } else {
+            map.removeLayer(apurLayer);
+            if (toggleEl.classList.contains('on')) densidadeLayer.addTo(map);
+        }
+    }
+    btnApur.addEventListener('click', function () { setModo('apur'); });
+    btnCad.addEventListener('click', function () { setModo('cad'); });
+    selCand.addEventListener('change', desenharApuracao);
+    selMetr.addEventListener('change', desenharApuracao);
+
+    // Bloco "Apuracao do TSE na regiao" da gaveta
+    function preencherApur(raId) {
+        var el = document.getElementById('md-apur');
+        var a = APUR.tem ? APUR.ras[raId] : null;
+        if (!a) { el.innerHTML = '<p>Sem dados de apuração para esta região.</p>'; return; }
+        var linhas = ['6', '7'].map(function (c) {
+            return '<tr><td><strong>' + NOMES[c] + '</strong><br><small>' + (c === '6' ? 'Dep. Federal' : 'Dep. Estadual') + '</small></td>'
+                + '<td class="n">' + fmt(pick(a, c, 'v')) + '</td><td class="n">' + pc(pick(a, c, 'v'), pick(a, c, 'val')) + '</td>'
+                + '<td>' + badge(cobRatio(a, c)) + '</td></tr>';
+        }).join('');
+        var bairros = APUR.bairros.filter(function (b) { return b.ra === raId; })
+            .sort(function (x, y) { return (y.v6 + y.v7) - (x.v6 + x.v7); }).slice(0, 8)
+            .map(function (b) {
+                return '<tr><td>' + esc(b.nome) + '</td><td class="n">' + fmt(b.v6) + '</td><td class="n">' + fmt(b.v7) + '</td>'
+                     + '<td class="n">' + fmt(b.cad) + '</td></tr>';
+            }).join('');
+        var top = a.top.map(function (t) {
+            return '<tr><td>' + esc(t.nome) + '<br><small>' + esc(t.bairro) + '</small></td><td class="n">' + t.v6 + '</td><td class="n">' + t.v7 + '</td><td class="n">' + t.cad + '</td></tr>';
+        }).join('');
+        el.innerHTML =
+            '<table><tr><th></th><th class="n">Votos</th><th class="n">% válidos</th><th>Cobertura</th></tr>' + linhas + '</table>'
+          + '<p style="margin:.4rem 0 0;font-size:.78rem;color:#64748b;">' + fmt(a.locais) + ' locais · ' + fmt(a.secoes) + ' seções · ' + fmt(a.cad) + ' cadastrados da campanha nelas.</p>'
+          + '<div class="sub">Bairros (onde se vota)</div><table><tr><th>Bairro</th><th class="n">Samyra</th><th class="n">André</th><th class="n">Cadast.</th></tr>' + bairros + '</table>'
+          + '<div class="sub">Locais com mais votos</div><table><tr><th>Local</th><th class="n">Samyra</th><th class="n">André</th><th class="n">Cadast.</th></tr>' + top + '</table>';
+    }
 
     // ---- Drawer ----
     var drawer   = document.getElementById('mra-drawer');
@@ -680,6 +869,7 @@ body.mra-drawer-open { overflow: hidden; }
         }).join('');
         document.getElementById('md-bairros').innerHTML = chips;
 
+        preencherApur(ra.id);
         document.getElementById('md-perfil').textContent       = ra.perfil_eleitoral;
         document.getElementById('md-densidade').textContent    = ra.densidade;
         document.getElementById('md-importancia').textContent  = ra.importancia;
@@ -700,5 +890,8 @@ body.mra-drawer-open { overflow: hidden; }
             abrirRa(parseInt(el.dataset.ra, 10));
         });
     });
+
+    // Modo inicial: Apuracao (se houver dados); senao, Cadastros como sempre foi.
+    setModo(APUR.tem ? 'apur' : 'cad');
 })();
 </script>

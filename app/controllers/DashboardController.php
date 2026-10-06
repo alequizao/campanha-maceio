@@ -24,6 +24,7 @@ class DashboardController extends Controller
             'usuario' => $user,
             'stats'   => $stats,
             'equipe'  => $this->totaisEquipe($user),
+            'apuracao'=> (new ApuracaoController())->dadosPainel($user),
         ]);
     }
 

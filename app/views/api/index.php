@@ -79,7 +79,7 @@
     </div>
 
     <?php if (empty($tokens)): ?>
-        <p style="color:#6B7280;margin:0;">Nenhum token criado ainda.</p>
+        <p style="color:#5F6773;margin:0;">Nenhum token criado ainda.</p>
     <?php else: ?>
     <div class="al-table-wrap">
         <table class="al-table">
@@ -100,7 +100,7 @@
                 <tr<?= $revogado ? ' style="opacity:.55;"' : '' ?>>
                     <td>
                         <strong><?= Controller::e($t['nome']) ?></strong><br>
-                        <small style="color:#6B7280;">
+                        <small style="color:#5F6773;">
                             criado em <?= date('d/m/Y', strtotime($t['criado_em'])) ?>
                             <?= !empty($t['criado_por_nome']) ? ' por ' . Controller::e($t['criado_por_nome']) : '' ?>
                         </small>
@@ -115,7 +115,7 @@
                     <td>
                         <?= $t['ultimo_uso_em']
                             ? date('d/m/Y H:i', strtotime($t['ultimo_uso_em']))
-                            : '<span style="color:#9AA3AD;">nunca</span>' ?>
+                            : '<span style="color:#5F6773;">nunca</span>' ?>
                     </td>
                     <td>
                         <?php if ($revogado): ?>
@@ -220,7 +220,7 @@
                     <td><span class="api-metodo api-metodo-<?= strtolower($ep['metodo']) ?>"><?= $ep['metodo'] ?></span></td>
                     <td><code>/api/v1<?= Controller::e($ep['rota']) ?></code></td>
                     <td><?= Controller::e($ep['desc']) ?></td>
-                    <td><small style="color:#6B7280;"><?= Controller::e($ep['params']) ?></small></td>
+                    <td><small style="color:#5F6773;"><?= Controller::e($ep['params']) ?></small></td>
                     <td>
                         <span class="api-badge <?= $ep['escopo'] === 'escrita' ? 'api-badge-esc' : '' ?>">
                             <?= $ep['escopo'] === 'escrita' ? 'escrita' : 'leitura' ?>
@@ -232,7 +232,7 @@
         </table>
     </div>
 
-    <p style="color:#6B7280;font-size:.85rem;margin-bottom:0;">
+    <p style="color:#5F6773;font-size:.85rem;margin-bottom:0;">
         Os parametros vao por query string (<code>?pagina=2</code>). Campos marcados
         com <strong>*</strong> sao obrigatorios.
     </p>
@@ -245,7 +245,7 @@
     </div>
 
     <?php if (empty($chamadas)): ?>
-        <p style="color:#6B7280;margin:0;">A API ainda nao recebeu nenhuma chamada.</p>
+        <p style="color:#5F6773;margin:0;">A API ainda nao recebeu nenhuma chamada.</p>
     <?php else: ?>
     <div class="al-table-wrap">
         <table class="al-table">
@@ -284,12 +284,12 @@
 /* Estilos locais da area master - nao mexem no CSS global do sistema. */
 .api-token-novo {
     display: flex; gap: .6rem; align-items: center; flex-wrap: wrap;
-    background: #0F172A; color: #E2E8F0;
+    background: #EEF3FD; color: #1E293B; border: 1px solid #C7D6F5;
     padding: .8rem 1rem; border-radius: 8px;
 }
 .api-token-novo code {
     flex: 1; min-width: 240px;
-    font-size: .9rem; word-break: break-all; color: #7DD3FC;
+    font-size: .9rem; word-break: break-all; color: #1B4FC4;
 }
 .api-badge {
     display: inline-block; padding: .15rem .55rem; border-radius: 99px;
@@ -306,15 +306,15 @@
 }
 .api-metodo-post { background: #FDF0E6; color: #B45309; }
 .api-exemplo {
-    background: #0F172A; border-radius: 8px;
+    background: #F1F5F9; border: 1px solid var(--cor-borda, #ECECEC); border-radius: 8px;
     padding: .85rem 1rem; margin-bottom: 1rem; overflow-x: auto;
 }
 .api-exemplo-tit {
-    color: #94A3B8; font-size: .72rem; text-transform: uppercase;
+    color: #475569; font-size: .72rem; text-transform: uppercase;
     letter-spacing: .07em; font-weight: 700; margin-bottom: .4rem;
 }
 .api-exemplo pre { margin: 0; }
-.api-exemplo code { color: #7DD3FC; font-size: .85rem; white-space: pre; }
+.api-exemplo code { color: #1B4FC4; font-size: .85rem; white-space: pre; }
 </style>
 
 <script>

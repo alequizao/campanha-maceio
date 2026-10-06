@@ -44,7 +44,7 @@
         <li>O painel aparece no canto. Clique em <strong>Ajustes</strong>, cole o token de escrita, e depois em <strong>Iniciar</strong>.</li>
     </ol>
     <p class="text-mute small" style="margin:0 0 .6rem; background:#fff8e6; border:1px solid #f3e0a8; border-radius:8px; padding:.6rem;">
-        <i class="fa-solid fa-triangle-exclamation" style="color:#b57c00"></i>
+        <i class="fa-solid fa-triangle-exclamation" style="color:#8a5f00"></i>
         <strong>Limite conhecido:</strong> o site do TSE proíbe que código rodando dentro da
         página dele se conecte a outros sites (é uma proteção do próprio TSE). Por isso, no
         console, ele consegue consultar e <strong>ler</strong> o resultado, mas pode
@@ -60,7 +60,7 @@
     <textarea id="codigo-console" readonly spellcheck="false"
               style="width:100%; height:180px; font-family:ui-monospace,Menlo,monospace; font-size:11px;
                      line-height:1.45; border:1px solid #ddd; border-radius:8px; padding:.7rem;
-                     background:#0f172a; color:#c7d2fe; white-space:pre; overflow:auto;"><?= Controller::e($console) ?></textarea>
+                     background:#F5F7FA; color:#1e293b; white-space:pre; overflow:auto;"><?= Controller::e($console) ?></textarea>
     <p class="text-mute small" style="margin:.6rem 0 0;">
         <i class="fa-solid fa-shield-halved"></i>
         <strong>Regra de segurança que vale para sempre:</strong> só cole no console código que

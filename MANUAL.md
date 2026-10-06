@@ -105,10 +105,10 @@ caso, um minuto atrás.
 
 ```bash
 # Backup antes de qualquer mexida
-mysqldump -upolitica -p politica > database/backup-pre-ALGO-AAAAMMDD.sql
+mysqldump -upolitica -ppolitica politica > database/backup-pre-ALGO-AAAAMMDD.sql
 
 # Restaurar
-mysql -upolitica -p politica < database/backup-pre-ALGO-AAAAMMDD.sql
+mysql -upolitica -ppolitica politica < database/backup-pre-ALGO-AAAAMMDD.sql
 ```
 
 Pontos de restauração desta entrega:
@@ -155,8 +155,8 @@ Sincronizado e ativo desde 08/08/2026.
 | Usuários | 271 | 271 |
 | Rodadas | 2 | 2 |
 
-**Credenciais do MySQL são diferentes nos dois lados** — aqui `usuário/senha locais`,
-na VPS `usuário/senha da VPS` (herança de outro sistema do servidor). Está no topo do
+**Credenciais do MySQL são diferentes nos dois lados** — aqui `politica/politica`,
+na VPS `traccar/traccar` (herança de outro sistema do servidor). Está no topo do
 `sync-vps.sh`; não presuma que são iguais.
 
 A VPS tinha uma base de demonstração com 27.004 eleitores (snapshot de

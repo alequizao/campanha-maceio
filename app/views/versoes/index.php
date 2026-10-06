@@ -52,7 +52,7 @@ $rotulosTipo = [
     </div>
 
     <?php if (empty($versoes)): ?>
-        <p style="color:#6B7280;margin:0;">Nenhuma versão registrada ainda.</p>
+        <p style="color:#5F6773;margin:0;">Nenhuma versão registrada ainda.</p>
     <?php else: ?>
         <ol class="ver-linha">
         <?php foreach ($versoes as $v): ?>
@@ -106,7 +106,7 @@ $rotulosTipo = [
     <div class="al-card-header">
         <h2 class="al-card-title">Registrar versão</h2>
     </div>
-    <p style="margin-top:0;color:#6B7280;font-size:.88rem;">
+    <p style="margin-top:0;color:#5F6773;font-size:.88rem;">
         Se a versão já existir, o registro é atualizado (os itens são substituídos).
     </p>
 
@@ -176,7 +176,7 @@ $rotulosTipo = [
 .ver-marca {
     flex: 0 0 68px; height: 34px;
     display: inline-flex; align-items: center; justify-content: center;
-    background: #0033A0; color: #fff;
+    background: var(--cor-primaria-d, #1d4ed8); color: #fff;
     border-radius: 99px; font-weight: 700; font-size: .82rem;
     position: relative; z-index: 1;
 }
@@ -185,7 +185,7 @@ $rotulosTipo = [
     display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap;
 }
 .ver-cab h3 { margin: 0; font-size: 1.02rem; }
-.ver-data { color: #6B7280; font-size: .82rem; }
+.ver-data { color: #5F6773; font-size: .82rem; }
 .ver-aviso {
     background: #FFF8E1; border: 1px solid #F0D48A; border-left: 3px solid #E0A800;
     color: #5C4400; font-size: .8rem; line-height: 1.4;

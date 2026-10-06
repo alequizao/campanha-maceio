@@ -90,7 +90,7 @@ $zonas = $stats['por_zona'] ?? [];
     border-bottom:2px solid #f1f5f9; padding-bottom:.5rem;
     display:flex; justify-content:space-between; align-items:baseline; gap:.5rem;
 }
-.dash-card h3 small { font-weight:500; color:#94a3b8; font-size:.72rem; text-transform:uppercase; letter-spacing:.5px; }
+.dash-card h3 small { font-weight:500; color:#64748b; font-size:.72rem; text-transform:uppercase; letter-spacing:.5px; }
 .col-3  { grid-column: span 3; }
 .col-4  { grid-column: span 4; }
 .col-5  { grid-column: span 5; }
@@ -195,7 +195,7 @@ $zonas = $stats['por_zona'] ?? [];
     </a>
     <div class="dash-kpi teal">
         <div class="lbl">Regiões com cobertura</div>
-        <div class="val"><?= $regioesAtivas ?><span style="font-size:1rem; color:#94a3b8;">/<?= count($regioes) ?></span></div>
+        <div class="val"><?= $regioesAtivas ?><span style="font-size:1rem; color:#64748b;">/<?= count($regioes) ?></span></div>
         <div class="sub">presença territorial</div>
     </div>
 </div>
@@ -207,6 +207,61 @@ $zonas = $stats['por_zona'] ?? [];
 .dash-equipe .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){.dash-equipe{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.dash-equipe .dash-kpi{min-height:0;padding:.8rem}.dash-equipe .val{font-size:1.5rem}}
 </style>
+
+<?php /* ===== APURACAO (eleicao 04/10/2026): resultado do TSE + balanco no recorte do usuario ===== */
+$ap = $apuracao ?? ['ok' => false];
+if (!empty($ap['ok'])):
+    $apN = fn($x) => number_format((float)$x, 0, ',', '.');
+    $apRef = $ap['resultados'][0]; $apK = $ap['kpi'] ?? [];
+    $apPend = count($ap['carga']['pendentes'] ?? []);
+?>
+<style>
+.ap-dash{margin:0 0 1.2rem;}
+.ap-dash-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.3rem .8rem;margin:0 0 .6rem;}
+.ap-dash-top h3{margin:0;font-size:1.05rem;} .ap-dash-top small{color:#6b7280;font-size:.78rem;}
+.ap-dash-top a{font-weight:700;font-size:.85rem;text-decoration:none;color:var(--al-azul,#0033A0);}
+.ap-dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.9rem;}
+.ap-dc{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:.9rem 1rem;border-left:6px solid #dc2626;display:flex;gap:.85rem;align-items:flex-start;}
+.ap-dc.eleito{border-left-color:#16a34a;}
+.ap-dc img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #e5e7eb;flex:none;}
+.ap-dc .nm{font-weight:800;font-size:1.02rem;line-height:1.2;} .ap-dc .sb{font-size:.75rem;color:#6b7280;}
+.ap-dc .ver{display:inline-block;margin:.3rem 0 .15rem;font-size:.72rem;font-weight:800;padding:.12rem .6rem;border-radius:999px;background:#fee2e2;color:#991b1b;}
+.ap-dc.eleito .ver{background:#dcfce7;color:#166534;}
+.ap-dc .vt{font-size:1.9rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;color:#0033A0;}
+.ap-dc .vt small{font-size:.75rem;font-weight:600;color:#6b7280;}
+.ap-dc .li{font-size:.8rem;color:#374151;margin-top:.25rem;line-height:1.4;}
+.ap-dc .sem{display:inline-block;font-size:.7rem;font-weight:700;padding:.05rem .5rem;border-radius:999px;background:#e5e7eb;color:#374151;}
+.ap-dc .sem.verde{background:#dcfce7;color:#166534;}.ap-dc .sem.amarelo{background:#fef3c7;color:#92400e;}.ap-dc .sem.vermelho{background:#fee2e2;color:#991b1b;}
+</style>
+<section class="ap-dash">
+    <div class="ap-dash-top">
+        <h3>Apuração · eleição de 04/10/2026
+            <small style="color:#4B5563">TSE <?= htmlspecialchars($apRef['atualizado']) ?> · <?= htmlspecialchars($apRef['secoes_pct']) ?>% das seções</small></h3>
+        <a href="<?= BASE_URL ?>/apuracao">Ver apuração completa →</a>
+    </div>
+    <div class="ap-dash-grid">
+    <?php foreach ($ap['resultados'] as $i => $r): if (empty($r['ok'])) continue;
+        $cad = (float)($apK['cad' . (6 + $i)] ?? 0); $cob = (float)($apK['cob' . (6 + $i)] ?? 0); $min = (float)($apK['min' . (6 + $i)] ?? 0);
+        $ratio = $cad > 0 ? $cob / $cad : null; [$cl, $rot] = ApuracaoController::semaforo($ratio); ?>
+        <a class="ap-dc <?= $r['eleito'] ? 'eleito' : '' ?>" href="<?= BASE_URL ?>/apuracao" style="text-decoration:none;color:inherit;">
+            <img src="<?= BASE_URL ?>/assets/colinha/<?= htmlspecialchars($r['foto']) ?>" alt="">
+            <div>
+                <div class="nm"><?= htmlspecialchars($r['nome']) ?></div>
+                <div class="sb"><?= htmlspecialchars($r['cargo']) ?> · <?= htmlspecialchars($r['numero']) ?> · <?= htmlspecialchars($r['partido']) ?></div>
+                <span class="ver"><?= $r['eleito'] ? 'ELEITO(A)' : 'NÃO ELEITO(A) · ' . (int)$r['suplencia'] . 'º suplente' ?></span>
+                <div class="vt"><?= $apN($r['votos']) ?> <small>votos · <?= htmlspecialchars($r['pct']) ?>% dos válidos · <?= (int)$r['posicao'] ?>º de <?= (int)$r['total_cand'] ?></small></div>
+                <?php if ($cad > 0): ?>
+                <div class="li"><?= $usuario['tipo'] === 'supervisao' || $usuario['tipo'] === 'master' ? 'Cadastrados da campanha nas seções' : 'Cadastrados da campanha nas ' . $apN($apK['secoes'] ?? 0) . ' seções onde você tem eleitores' ?>:
+                    <b><?= $apN($cad) ?></b> · cobertura <span class="sem <?= $cl ?>"><?= round($ratio * 100) ?>% · <?= $rot ?></span>
+                    <br>mínimo de <b><?= $apN($min) ?></b> sem voto nele (estimativa por seção)</div>
+                <?php endif; ?>
+            </div>
+        </a>
+    <?php endforeach; ?>
+    </div>
+    <?php if ($apPend): ?><p class="small" style="color:#92400e;margin:.5rem 0 0;"><?= $apPend ?> seção(ões) ainda sem boletim no TSE — os números por seção ainda não incluem os votos delas.</p><?php endif; ?>
+</section>
+<?php endif; ?>
 
 <!-- LINHA 1: pizza status + pizza regioes -->
 <div class="dash-grid">
@@ -266,7 +321,7 @@ $zonas = $stats['por_zona'] ?? [];
                 } elseif ($pctConf >= 70) {
                     $cls = '';        $statusLbl = 'Meta OK';   $statusCol = '#2E7D32';
                 } elseif ($pctConf >= 50) {
-                    $cls = 'warning'; $statusLbl = 'Atencao';   $statusCol = '#F59E0B';
+                    $cls = 'warning'; $statusLbl = 'Atencao';   $statusCol = '#B45309';
                 } else {
                     $cls = 'danger';  $statusLbl = 'Critico';   $statusCol = '#C8102E';
                 }

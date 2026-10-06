@@ -77,6 +77,30 @@ class Versao
         ];
     }
 
+    /**
+     * Cadastra sozinho, a partir de config/changelog.php, as versoes que
+     * ainda nao existem no banco. Nunca altera versoes ja cadastradas.
+     * Retorna quantas foram criadas.
+     */
+    public function sincronizar(): int
+    {
+        $arq = dirname(__DIR__, 2) . '/config/changelog.php';
+        if (!is_file($arq)) return 0;
+        $lista = require $arq;
+        $existe = $this->db->prepare('SELECT 1 FROM versoes WHERE versao = :v LIMIT 1');
+        $criadas = 0;
+        foreach ($lista as [$versao, $titulo, $data, $resumo, $itens]) {
+            $existe->execute([':v' => $versao]);
+            if ($existe->fetchColumn()) continue;
+            $dados = ['versao' => $versao, 'titulo' => $titulo, 'lancada_em' => $data,
+                      'resumo' => $resumo, 'itens' => [], 'itens_tipo' => []];
+            foreach ($itens as [$tp, $ds]) { $dados['itens'][] = $ds; $dados['itens_tipo'][] = $tp; }
+            $this->salvar($dados);
+            $criadas++;
+        }
+        return $criadas;
+    }
+
     /** Cria (ou atualiza, se a versao ja existir) um registro + itens. */
     public function salvar(array $dados): int
     {

@@ -49,8 +49,8 @@
 ### Como ZERAR o banco (estado limpo de produção)
 Mantém geografia + TSE + só o admin (id 1). Sempre fazer backup antes:
 ```bash
-mysqldump -upolitica -p politica > database/backup-pre-zerar-AAAAMMDD.sql
-mysql -upolitica -p politica <<'SQL'
+mysqldump -upolitica -ppolitica politica > database/backup-pre-zerar-AAAAMMDD.sql
+mysql -upolitica -ppolitica politica <<'SQL'
 SET FOREIGN_KEY_CHECKS=0;
 TRUNCATE TABLE tags_eleitor;
 TRUNCATE TABLE eleitores;
@@ -299,7 +299,7 @@ qualquer link antigo para essa rota precisa do parâmetro.
 ### Espelho na VPS
 `sync-vps.sh` + cron. Todo POST cria `database/.sync-pendente` (em
 `public/index.php`); o cron de 1 minuto vê a marca e sincroniza.
-**MySQL da VPS usa usuário/senha próprios, não `politica`.**
+**MySQL da VPS usa `traccar/traccar`, não `politica`.**
 
 ### Segurança
 `.htaccess` passou a bloquear `.txt .ini .bak .sh .tar .gz .zip`, arquivos ocultos
@@ -318,3 +318,79 @@ para cada fiscal ficar com no máximo N (padrão 15). Controller
   desligada, fora do comparativo). Quadro "Comparar alternativas".
 - Coordenadora **odilene (id 20) fica sempre fora** (`EXCLUIDOS_FIXOS`), pedido do cliente;
   os demais podem ser desmarcados na tela (`?fora[]=`). `?formato=csv` exporta por fiscal.
+
+## Apuração de votos (`/apuracao`) — 04/10/2026 (v3.1.0; balanço v3.1.1)
+Tela **só leitura** (exige login) com o resultado oficial do TSE de **Samyra do Basto**
+(Dep. Federal, 5544, PSD) e **André Silva** (Dep. Estadual, 15444, MDB), cruzado com a zona e a
+seção dos eleitores ativos cadastrados. Abas (`?aba=`): resumo, zonas, secoes, municipios, equipe, fontes.
+- Controller `ApuracaoController`, view `apuracao/index.php`, link "Apuração" no menu lateral.
+- **O voto é secreto**: o TSE só dá votos por seção. A tela mostra os votos das seções onde há
+  eleitores cadastrados, nunca "o voto do eleitor". Hierarquia respeitada nos eleitores (supervisão/master
+  tudo; coordenador a equipe; fiscal os próprios). `?aba=secoes&fiscal=ID` filtra as seções de um fiscal.
+- **Fontes** (todas listadas na aba Fontes e nos links "BU"/"JSON" das tabelas), eleição estadual 6259, pleito 3220:
+  - Resumo (estado): `.../ele2026/6259/dados/al/al-c000{6|7}-e006259-u.json`, cache 60 s em `storage/apuracao-c{6,7}.json`.
+  - Município (JSON): `.../ele2026/6259/dados/al/al<mun5>-c000{6|7}-e006259-u.json` → `apuracao_municipios`.
+  - Seção (boletim de urna): lista `.../arquivo-urna/3220/config/al/al-p003220-cs.json`; índice
+    `.../arquivo-urna/3220/dados/al/<mun5>/<zona4>/<secao4>/p003220-al-m..-aux.json` (traz o hash);
+    BU `.../<hash>/o03220al<mun5><zona4><secao4>-bu.dat` (BER/ASN.1, decodificado em `app/cli/apuracao_sync.php`) → `apuracao_secoes`.
+- Banco (`database/upgrade_v20_apuracao.sql`): `apuracao_secoes` (1 linha por seção e cargo), `apuracao_municipios`,
+  `apuracao_agregadas` (seção agregada → principal; o eleitor vota na urna da principal) e `apuracao_pendentes`
+  (seções que o TSE lista mas ainda sem boletim). Tabelas das duas últimas são criadas pelo sync.
+- Importador: `php app/cli/apuracao_sync.php` (tudo, ~3 min), `--so-mun` (só JSON de municípios),
+  `--pendentes` (municípios + só seções sem boletim — rodar quando o TSE publicar as que faltam).
+  Tenta de novo as falhas (o TSE às vezes responde vazio) e refaz a lista de pendentes.
+- Conferências feitas: em cada seção nominais+legenda+brancos+nulos = comparecimento; votos por município somam o total do
+  estado (52.204 / 36.535); zonas de Maceió + pendentes = JSON de Maceió.
+- Estado em 04/10/2026 23:30: 7.094 de 7.101 seções com boletim (+145 agregadas); 7 pendentes, todas em Maceió.
+- Para outra eleição/turno: trocar `ELEICAO`/`URL`/`BASE_TSE` no controller e `BASE`/pleito no sync.
+
+### Balanço "os cadastrados votaram neles?" (v3.1.1)
+Estimativa **por seção** (nunca por pessoa). "Aptos" = **todos os eleitores ativos cadastrados**: o cliente confirmou (04/10/2026)
+que todos foram cadastrados para votar nos DOIS candidatos, então as marcações Federal/Estadual **não entram na conta**
+(`n_fed = n_est = COUNT(*)` em `sqlEleitores()`/`porEquipe()`; a v3.1.1 usava as marcações e deixava ~953 de fora).
+- `ApuracaoController::balanco(cad, votos, taxa)`: `cob` = min(votos, cad)/cad; `min` = max(cad − votos, 0) (mínimo que
+  NÃO votou nele); `falta` = min(min, cad × (1 − comparecimento da seção)); `outro` = min − falta.
+- Semáforo `semaforo()`: cobertura ≥ 80 % verde, ≥ 50 % amarelo, abaixo vermelho. Soma-se seção a seção (o excesso de votos
+  numa seção não compensa falta em outra).
+- Aparece no Resumo (bloco por candidato), Por seção (célula de votos + KPIs + CSV com 10 colunas novas) e Equipe (por fiscal
+  e coordenador). Resultado v3.1.2 (4.799 cadastrados): Samyra cobertura 49,2 % (mín. 2.438 sem voto), André 25,9 % (mín. 3.554).
+
+### Veredito eleito / não eleito (v3.1.3)
+Faixa no topo do Resumo (verde = eleito, vermelho = não eleito) com a situação do TSE (`st`: Eleito por QP / por média / Suplente / Não eleito)
+e, para quem não foi eleito, a posição na suplência (`ApuracaoController::resumo()` → `suplencia`, `eleitos_agr`): não eleitos da mesma
+agremiação em ordem de votos. Conferido com o JSON bruto. Em 04/10/2026: Samyra não eleita (1ª suplente do PSD, que elegeu 2 de 9),
+André não eleito (2º suplente do MDB, que elegeu 15 de 27).
+
+### Selo e filtro da apuração em /eleitores (v3.2.0)
+Na lista de eleitores, sob "Zona / Seção", dois chips (Samyra %, André %) com o **balanço da SEÇÃO** (cobertura = min(votos, cadastrados)/cadastrados;
+cadastrados = ativos de TODA a campanha na seção, seção agregada → principal). É igual para todos da seção e **nunca** diz como a pessoa votou
+(decisão: sem rótulo "votou/não votou" por eleitor — voto secreto, risco de coação, LGPD). "↑" = votos acima dos cadastrados; "Seção sem boletim" = pendente.
+- Filtro "Apuração da seção" (`apur=`): `baixa6`/`baixa7` (cobertura < 50 %), `excesso6`/`excesso7` (votos > cadastrados), `pendente`.
+- Código: `Eleitor::chavesSecoesApuracao()` (filtro, via chave "zona-secao" efetiva em `montarFiltros`), `Eleitor::balancoDasSecoes()` (selo da página),
+  `EleitorController::index` (`balanco_secao`), `eleitores/index.php`. Backups `*.bak-pre-apuracao` ao lado dos originais.
+- Conferido contra SQL independente: baixa6 2.598, baixa7 3.783, excesso6 594, excesso7 143, pendente 9 eleitores (supervisão); coordenador/fiscal respeitam a hierarquia.
+
+### Apuração no Mapa RA (v3.3.0)
+`/mapa-ra` ganhou o modo **Apuração (local de votação)** (padrão quando há dados) ao lado de **Cadastros (bairro)**. Cada círculo é um local de votação de
+Maceió (230), posicionado pelas coordenadas do TSE; escolha o candidato (Samyra/André) e a cor: **cobertura** (semáforo; tamanho = cadastrados do local),
+**votos** ou **% dos válidos**. Cards das regiões e gaveta mostram votos, % válidos, cobertura, bairros (onde se vota) e locais com mais votos.
+- É onde o eleitor **vota**, não onde mora. O bairro do local vem do TSE e é casado com os bairros do mapa pelo nome; se não casar, vale o mais próximo.
+- Dados: tabela `apuracao_locais` (endereço/bairro/lat/lng de `eleitorado_local_votacao_2026_AL.csv`, TSE), carregada por `php app/cli/apuracao_sync.php --locais`
+  (ou `--locais-csv=ARQ`). Agregação em `MapaRaController::dadosApuracao()` (confere: Maceió 3.619 / 1.585 votos = soma das seções com boletim; +17/+7 nas 7 pendentes = JSON do município).
+- **Correções feitas junto:** (1) o mapa-base CARTO passou a devolver só "API KEY REQUIRED" → trocado por OpenStreetMap (como já era em `usuarios/form`);
+  (2) cadastros por região usavam o `regiao_id` do banco, que diverge das listas de bairros do mapa (Centro-Lagunar aparecia com 0) → agora casa pelo nome do bairro
+  e conta só eleitores ativos (total 2.090 → 1.835). Backups `*.bak-pre-apuracao` ao lado de `MapaRaController.php` e `mapa-ra/index.php`.
+
+### Aba "Por eleitor" em /apuracao (v3.3.1)
+Lista os eleitores ativos (hierarquia respeitada, via `Eleitor::listarPaginado`/`listar`) com o **balanço da SEÇÃO** de cada um (cadastrados, votos e cobertura de Samyra e André).
+Filtros: nome, fiscal, zona, seção e "Apuração da seção" (mesmas opções de /eleitores). Planilha `?formato=csv` (4.811 linhas) com coluna de observação.
+Mesma regra de sempre: o número é da seção, igual para todos que votam nela; **não há "votou/não votou" por pessoa** (voto secreto, risco de coação, LGPD) e a aba avisa isso no topo.
+Seção agregada vota na urna da principal; seção sem boletim e zona/seção inexistente aparecem sinalizadas. Código: `ApuracaoController::porEleitor()/csvEleitores()`, `apuracao/index.php`
+(backups `*.bak-pre-poreleitor`). Conferido: 4.811 / 143 (excesso André) / 9 (pendente) / 148 (coordenador 2) / 25 (fiscal 216) iguais aos de /eleitores.
+
+### Apuração no Dashboard (v3.4.0)
+Bloco "Apuração · eleição de 04/10/2026" no topo do `/dashboard` (todos os perfis): por candidato, veredito (ELEITO / NÃO ELEITO + posição na suplência), votos, % dos válidos,
+posição geral e a **cobertura** dos cadastrados. Dados: `ApuracaoController::dadosPainel($user)` — usa a **cópia salva** do JSON do TSE (`storage/apuracao-c*.json`, não espera a rede; 0,05–0,14 s)
+e o balanço por seção. Para coordenador/fiscal a cobertura é calculada sobre os cadastrados da **campanha inteira** nas seções onde a pessoa tem eleitores (os votos da seção incluem eleitores
+de outros fiscais; comparar só com os do usuário inflava para 75–84 %). Supervisão: 49 % / 26 %. Conferido em SQL (fiscal 216: 59 de 99 = 60 %).
+Backups `*.bak-pre-dashboard` (ApuracaoController) e `*.bak-pre-apuracao` (DashboardController, dashboard/index.php).

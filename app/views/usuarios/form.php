@@ -78,7 +78,7 @@
                 <label>Coordenador vinculado <span class="req">*</span></label>
                 <?php if ($usuario['tipo'] === 'coordenador'): ?>
                     <input type="text" class="al-input" value="<?= Controller::e($usuario['nome']) ?>" readonly
-                           style="background:#f1f3f5;">
+                           style="background:var(--cor-fundo);">
                     <input type="hidden" name="delegado_id" value="<?= (int)$usuario['id'] ?>">
                 <?php else: ?>
                     <select name="delegado_id" class="al-select">
@@ -153,7 +153,7 @@
                     $marcado = in_array((int)$r['id'], array_map('intval', $regioes_do_user ?? []), true);
                 ?>
                     <label style="display:flex; align-items:center; gap:.55rem; padding:.4rem .6rem;
-                                  border:1px solid #e1e5ea; border-radius:6px; cursor:pointer;
+                                  border:1px solid var(--cor-borda); border-radius:6px; cursor:pointer;
                                   border-left:5px solid <?= Controller::e($r['cor']) ?>;">
                         <input type="checkbox" name="regioes[]" value="<?= (int)$r['id'] ?>"
                                <?= $marcado ? 'checked' : '' ?>
@@ -205,13 +205,13 @@
                     <label>Cidade</label>
                     <input type="text" name="cidade" id="cidade" class="al-input"
                            value="<?= Controller::e($registro['cidade'] ?? 'Maceio') ?>" readonly
-                           style="background:#f1f3f5;">
+                           style="background:var(--cor-fundo);">
                 </div>
                 <div class="al-form-group" style="flex: 0 0 80px;">
                     <label>UF</label>
                     <input type="text" name="estado" class="al-input"
                            value="<?= Controller::e($registro['estado'] ?? 'AL') ?>" readonly maxlength="2"
-                           style="background:#f1f3f5;">
+                           style="background:var(--cor-fundo);">
                 </div>
             </div>
 
@@ -227,7 +227,7 @@
                 </label>
                 <div id="mapa-lideranca"
                      style="height:340px; width:100%; border:2px solid var(--al-azul);
-                            border-radius:8px; background:#e8ecef;"></div>
+                            border-radius:8px; background:var(--cor-borda);"></div>
                 <div id="abrir-rota" class="flex gap-1" style="margin-top:.5rem; flex-wrap:wrap;">
                     <a id="link-gmaps" href="#" target="_blank" rel="noopener"
                        class="btn-al btn-al-outline btn-sm">Abrir no Google Maps</a>
@@ -241,13 +241,13 @@
                     <label>Latitude</label>
                     <input type="text" name="latitude" id="latitude" class="al-input"
                            value="<?= Controller::e($registro['latitude'] ?? '') ?>" readonly
-                           style="background:#f1f3f5;">
+                           style="background:var(--cor-fundo);">
                 </div>
                 <div class="al-form-group">
                     <label>Longitude</label>
                     <input type="text" name="longitude" id="longitude" class="al-input"
                            value="<?= Controller::e($registro['longitude'] ?? '') ?>" readonly
-                           style="background:#f1f3f5;">
+                           style="background:var(--cor-fundo);">
                 </div>
             </div>
         </div>
@@ -398,13 +398,13 @@ document.getElementById('cep').addEventListener('blur', function () {
         .then(function (d) {
             if (d.erro) {
                 status.textContent = 'CEP nao encontrado.';
-                status.style.color = '#C8102E';
+                status.style.color = '#B00020';
                 return null;
             }
             if (d.logradouro) document.getElementById('logradouro').value = d.logradouro;
             if (d.bairro)     document.getElementById('bairro').value     = d.bairro;
             status.textContent = 'Endereco preenchido. Geolocalizando...';
-            status.style.color = '#2E7D32';
+            status.style.color = '#1B5E20';
 
             var query = encodeURIComponent(
                 (d.logradouro || '') + ', ' + (d.bairro || '') + ', Maceio, AL, Brazil'
@@ -425,7 +425,7 @@ document.getElementById('cep').addEventListener('blur', function () {
         })
         .catch(function () {
             document.getElementById('cep-status').textContent = 'Erro ao consultar CEP.';
-            document.getElementById('cep-status').style.color = '#C8102E';
+            document.getElementById('cep-status').style.color = '#B00020';
         });
 });
 

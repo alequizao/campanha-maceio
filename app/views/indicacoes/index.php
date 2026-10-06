@@ -48,7 +48,7 @@ $links = $links ?? [];
     <?php if ($pode_publicar): ?>
     <!-- Compositor (apenas supervisao) -->
     <form method="post" action="<?= BASE_URL ?>/indicacoes/publicar" enctype="multipart/form-data"
-          style="border:1px dashed var(--cor-borda); border-radius:var(--raio); padding:1rem; margin-bottom:1.25rem; background:#fafafa;">
+          style="border:1px dashed var(--cor-borda); border-radius:var(--raio); padding:1rem; margin-bottom:1.25rem; background:var(--cor-fundo);">
         <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf) ?>">
         <div class="al-form-group">
             <label>Mensagem / legenda</label>
@@ -145,7 +145,7 @@ $links = $links ?? [];
                         <?php if ((int)$no['ativo'] !== 1): ?><span class="al-status nao_apto" style="margin-left:.25rem;">Inativo</span><?php endif; ?>
                         <div class="arv-meta text-mute small">
                             <i class="fa-solid fa-users"></i> <?= (int)$no['qtd_eleitores'] ?> eleitores
-                            &middot; <span style="color:#1e9e57;"><?= (int)$no['qtd_confirmados'] ?> confirmados</span>
+                            &middot; <span style="color:#15803d;"><?= (int)$no['qtd_confirmados'] ?> confirmados</span>
                             <?php if (!empty($no['email'])): ?>&middot; <?= htmlspecialchars($no['email']) ?><?php endif; ?>
                         </div>
                         <?php if ($link): ?>
@@ -182,15 +182,15 @@ $links = $links ?? [];
 .arv-raiz, .arv-filhos { list-style:none; margin:0; padding:0; }
 .arv-filhos { margin-left:1.4rem; padding-left:1.1rem; border-left:2px solid var(--cor-borda); }
 .arv-no { margin:.5rem 0; }
-.arv-card { display:flex; gap:.7rem; align-items:flex-start; background:#fafafa; border:1px solid var(--cor-borda); border-radius:var(--raio); padding:.6rem .8rem; }
+.arv-card { display:flex; gap:.7rem; align-items:flex-start; background:var(--cor-fundo); border:1px solid var(--cor-borda); border-radius:var(--raio); padding:.6rem .8rem; }
 .arv-ico { width:34px; height:34px; flex:0 0 auto; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#fff; }
-.arv-supervisao { background:#2B2B2B; }
+.arv-supervisao { background:#334155; }
 .arv-coordenador { background:var(--cor-primaria); }
 .arv-fiscal { background:#64748b; }
 .arv-info { min-width:0; }
 .arv-meta { margin-top:.15rem; }
 .arv-link { display:flex; align-items:center; gap:.4rem; margin-top:.4rem; }
-.arv-link-input { flex:1; min-width:160px; max-width:420px; font-size:.78rem; padding:.25rem .5rem; border:1px solid var(--cor-borda); border-radius:6px; color:var(--cor-texto-sec); background:#fff; }
+.arv-link-input { flex:1; min-width:160px; max-width:420px; font-size:.78rem; padding:.25rem .5rem; border:1px solid var(--cor-borda); border-radius:6px; color:var(--cor-texto-sec); background:var(--cor-card); }
 </style>
 <?php endif; ?>
 
@@ -237,7 +237,7 @@ $links = $links ?? [];
                 </td>
                 <td><span class="al-tipo <?= htmlspecialchars($i['tipo']) ?>"><?= htmlspecialchars(ucfirst($i['tipo'])) ?></span></td>
                 <td style="text-align:center; font-weight:700;"><?= $q ?></td>
-                <td style="text-align:center; color:#1e9e57; font-weight:700;"><?= $c ?></td>
+                <td style="text-align:center; color:#15803d; font-weight:700;"><?= $c ?></td>
                 <td style="text-align:center;">
                     <div class="al-progress" style="margin-bottom:.2rem;"><div class="al-progress-bar" style="width:<?= $taxa ?>%;"></div></div>
                     <span class="small"><?= $taxa ?>%</span>

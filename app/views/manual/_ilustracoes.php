@@ -18,7 +18,7 @@ function ilustracao(string $qual): void
     $A = '#0033A0';   // azul institucional
     $V = '#C8102E';   // vermelho (saida / bloqueio)
     $G = '#157347';   // verde (base viva)
-    $C = '#64748B';   // texto secundario
+    $C = '#526071';   // texto secundario
     $L = '#E6EAF0';   // linhas
 
     switch ($qual):
@@ -194,19 +194,19 @@ function ilustracao(string $qual): void
         <text x="44" y="66" font-size="10.5" fill="<?= $C ?>">Zona 3 · Seção 118 · Benedito Bentes</text>
         <text x="332" y="46" text-anchor="end" font-size="10.5" font-weight="700" fill="<?= $G ?>">✓ Atendeu</text>
 
-        <rect x="44" y="80" width="120" height="30" rx="9" fill="#007AFF"/>
+        <rect x="44" y="80" width="120" height="30" rx="9" fill="#0062CC"/>
         <text x="104" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">(82) 99999-0000</text>
-        <rect x="172" y="80" width="46" height="30" rx="9" fill="#34C759"/>
+        <rect x="172" y="80" width="46" height="30" rx="9" fill="#157347"/>
         <text x="195" y="100" text-anchor="middle" font-size="11" fill="#fff">Zap</text>
 
         <text x="44" y="132" font-size="9" font-weight="700" fill="<?= $C ?>">APTO PARA</text>
-        <rect x="44" y="138" width="74" height="26" rx="13" fill="#007AFF"/>
+        <rect x="44" y="138" width="74" height="26" rx="13" fill="#0062CC"/>
         <text x="81" y="155" text-anchor="middle" font-size="11" fill="#fff">Estadual</text>
         <rect x="124" y="138" width="66" height="26" rx="13" fill="#fff" stroke="<?= $L ?>"/>
         <text x="157" y="155" text-anchor="middle" font-size="11" fill="<?= $C ?>">Federal</text>
 
         <text x="44" y="186" font-size="9" font-weight="700" fill="<?= $C ?>">RESULTADO DA LIGAÇÃO</text>
-        <rect x="44" y="192" width="76" height="26" rx="13" fill="#34C759"/>
+        <rect x="44" y="192" width="76" height="26" rx="13" fill="#157347"/>
         <text x="82" y="209" text-anchor="middle" font-size="11" fill="#fff">✓ Atendeu</text>
         <rect x="126" y="192" width="94" height="26" rx="13" fill="#fff" stroke="<?= $L ?>"/>
         <text x="173" y="209" text-anchor="middle" font-size="11" fill="<?= $C ?>">Não atendeu</text>

@@ -19,7 +19,7 @@ $old  = $old ?? [];
 <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
 <style>
   body.cad-bg { min-height:100vh; background:var(--cor-fundo); margin:0; display:flex; align-items:flex-start; justify-content:center; padding:2rem 1rem; }
-  .cad-card { background:#fff; border:1px solid var(--cor-borda); border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.10); width:100%; max-width:640px; padding:2rem; }
+  .cad-card { background:var(--cor-card); border:1px solid var(--cor-borda); border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.10); width:100%; max-width:640px; padding:2rem; }
   .cad-logo { display:flex; align-items:center; gap:.7rem; margin-bottom:1.25rem; }
   .cad-logo .al-logo-m { width:46px; height:46px; background:var(--cor-primaria); color:#fff; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:1.5rem; }
 </style>

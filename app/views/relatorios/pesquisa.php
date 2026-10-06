@@ -84,7 +84,8 @@ foreach ($porFiscal as $g) { $totalEleitores += count($g['eleitores']); }
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0033A0">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
 <title>Resumo de Pesquisa - <?= htmlspecialchars(APP_NAME) ?></title>
 <style>
     /* ========== Configuracao da pagina PDF ========== */
@@ -126,7 +127,7 @@ foreach ($porFiscal as $g) { $totalEleitores += count($g['eleitores']); }
     }
 
     /* Modo escuro: a telefonista costuma trabalhar a noite. */
-    @media screen and (prefers-color-scheme: dark) {
+    @media not all { /* dark desativado */
         :root {
             --fundo:   #0F1520;
             --superf:  #18202D;
@@ -331,7 +332,7 @@ foreach ($porFiscal as $g) { $totalEleitores += count($g['eleitores']); }
     }
     @media screen and (min-width: 720px) { .aviso-local { margin-left: auto; margin-right: auto; } }
     @media screen and (max-width: 719px) { .aviso-local { margin-left: 1rem; margin-right: 1rem; } }
-    @media screen and (prefers-color-scheme: dark) {
+    @media not all { /* dark desativado */
         .aviso-local {
             background: #2A2312;
             border-color: #5A4A1E;

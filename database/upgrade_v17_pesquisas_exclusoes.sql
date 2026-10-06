@@ -25,7 +25,7 @@
 --   - Somente supervisao / master REATIVAM um eleitor excluido.
 --
 -- SEGURANCA: rode o backup antes.
---   mysqldump -upolitica -p politica > database/backup-pre-v17-AAAAMMDD.sql
+--   mysqldump -upolitica -ppolitica politica > database/backup-pre-v17-AAAAMMDD.sql
 -- ============================================================================
 
 SET NAMES utf8mb4;

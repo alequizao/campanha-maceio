@@ -88,9 +88,9 @@ if (!$parcial):
                     <?php if ($u['tipo'] === 'coordenador' && !empty($u['regioes'])): ?>
                         <div style="margin-top:.35rem; display:flex; flex-wrap:wrap; gap:3px;">
                             <?php foreach ($u['regioes'] as $r): ?>
-                                <span style="background: <?= Controller::e($r['cor']) ?>15;
-                                             color: <?= Controller::e($r['cor']) ?>;
-                                             border:1px solid <?= Controller::e($r['cor']) ?>50;
+                                <span style="background: <?= Controller::e($r['cor']) ?>22;
+                                             color: var(--cor-texto);
+                                             border:1px solid <?= Controller::e($r['cor']) ?>;
                                              font-size:.65rem; font-weight:700; letter-spacing:.3px;
                                              padding:2px 7px; border-radius:999px;
                                              white-space:nowrap;"

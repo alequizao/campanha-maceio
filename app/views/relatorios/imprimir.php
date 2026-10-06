@@ -36,17 +36,17 @@ $pct = function ($v) use ($total) {
         --vermelho: #C8102E;
         --branco:   #FFFFFF;
         --texto:    #1F2937;
-        --mute:     #6B7280;
+        --mute:     #5B6472;
         --linha:    #E1E5EA;
         --sucesso:  #1B7E34;
-        --amarelo:  #B8860B;
+        --amarelo:  #8A6400;
         --bg:       #F8FAFC;
     }
 
     html, body {
         margin: 0;
         padding: 0;
-        font-family: 'Segoe UI', 'Helvetica Neue', Roboto, -apple-system, sans-serif;
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
         color: var(--texto);
         font-size: 11pt;
         line-height: 1.45;

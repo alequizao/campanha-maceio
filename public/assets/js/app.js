@@ -214,21 +214,21 @@
                     + encodeURIComponent(raw)
                     + (id ? '&id=' + id : '');
 
-            aviso.style.color = '#666';
+            aviso.style.color = 'var(--cor-texto-sec, #5B5B5B)';
             aviso.textContent = 'Verificando...';
 
             fetch(url, { credentials: 'same-origin' })
                 .then(function (r) { return r.json(); })
                 .then(function (d) {
                     if (d && d.existe && d.bloqueia) {
-                        aviso.style.color = '#b00020';
+                        aviso.style.color = 'var(--al-erro, #C0392B)';
                         aviso.textContent = '⚠ ' + d.msg + ' Duplicidade nao permitida.';
-                        input.style.borderColor = '#b00020';
+                        input.style.borderColor = 'var(--al-erro, #C0392B)';
                         setSubmitBloqueado(input, true);
                     } else if (d && d.existe) {
                         // duplicidade permitida: so avisa (ex: familia que
                         // mora na mesma casa e divide o mesmo telefone)
-                        aviso.style.color = '#b26a00';
+                        aviso.style.color = '#8A5200';
                         aviso.textContent = '⚠ ' + d.msg + ' Pode salvar mesmo assim.';
                         input.style.borderColor = '#e0a800';
                         setSubmitBloqueado(input, false);

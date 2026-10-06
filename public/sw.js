@@ -12,7 +12,7 @@
  * --------------------------------------------------------------
  */
 
-const VERSAO       = 'v1.3.5';
+const VERSAO       = 'v1.4.0';
 const CACHE_STATIC = `campanha-al-static-${VERSAO}`;
 const CACHE_PAGES  = `campanha-al-pages-${VERSAO}`;
 

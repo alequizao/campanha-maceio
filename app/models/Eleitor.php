@@ -95,6 +95,84 @@ class Eleitor
      *  l = JOIN usuarios l (necessario para filtro delegado_id / hierarquia delegado)
      *  b = LEFT JOIN bairros b (necessario para filtro regiao_id)
      */
+    /** "zona-secao" efetiva do eleitor (secao agregada vota na urna da principal). */
+    private const SQL_CHAVE_SECAO = "CONCAT(CAST(e.zona_eleitoral AS UNSIGNED), '-', COALESCE(
+        (SELECT ag.principal FROM apuracao_agregadas ag
+          WHERE ag.zona = CAST(e.zona_eleitoral AS UNSIGNED) AND ag.secao = CAST(e.secao AS UNSIGNED)),
+        CAST(e.secao AS UNSIGNED)))";
+
+    /** Cadastrados ativos da CAMPANHA por secao efetiva + votos da apuracao (balanco da secao). */
+    private const SQL_BALANCO_SECOES = "(SELECT g.zona, g.secao, g.cad, a.v6, a.v7, a.taxa
+        FROM (SELECT CAST(e.zona_eleitoral AS UNSIGNED) zona, COALESCE(ag.principal, CAST(e.secao AS UNSIGNED)) secao, COUNT(*) cad
+                FROM eleitores e
+                LEFT JOIN apuracao_agregadas ag ON ag.zona = CAST(e.zona_eleitoral AS UNSIGNED) AND ag.secao = CAST(e.secao AS UNSIGNED)
+               WHERE e.ativo = 1 GROUP BY 1, 2) g
+        LEFT JOIN (SELECT f.zona, f.secao, f.votos_cand v6, s.votos_cand v7, f.comparecimento / NULLIF(f.aptos, 0) taxa
+                     FROM apuracao_secoes f JOIN apuracao_secoes s ON s.cargo = 7 AND s.zona = f.zona AND s.secao = f.secao
+                    WHERE f.cargo = 6) a ON a.zona = g.zona AND a.secao = g.secao)";
+
+    private ?array $cacheChavesApur = [];
+
+    /**
+     * Chaves "zona-secao" das secoes que casam com a opcao do filtro "Apuracao da secao":
+     *   baixa6 / baixa7   : cobertura (min(votos,cad)/cad) abaixo de 50 % - Samyra / Andre
+     *   excesso6 / excesso7: votos acima dos cadastrados da campanha na secao
+     *   pendente          : secao ainda sem boletim de urna no TSE
+     * Devolve null se a opcao for desconhecida.
+     */
+    private function chavesSecoesApuracao(string $op): ?array
+    {
+        if (isset($this->cacheChavesApur[$op])) return $this->cacheChavesApur[$op];
+        $cond = [
+            'baixa6'   => 'b.v6 IS NOT NULL AND LEAST(b.v6, b.cad) / b.cad < 0.5',
+            'baixa7'   => 'b.v7 IS NOT NULL AND LEAST(b.v7, b.cad) / b.cad < 0.5',
+            'excesso6' => 'b.v6 > b.cad',
+            'excesso7' => 'b.v7 > b.cad',
+        ];
+        try {
+            if ($op === 'pendente') {
+                $rows = $this->db->query("SELECT CONCAT(zona, '-', secao) FROM apuracao_pendentes")->fetchAll(PDO::FETCH_COLUMN);
+            } elseif (isset($cond[$op])) {
+                $rows = $this->db->query("SELECT CONCAT(b.zona, '-', b.secao) FROM " . self::SQL_BALANCO_SECOES . " b WHERE " . $cond[$op])->fetchAll(PDO::FETCH_COLUMN);
+            } else {
+                return null;
+            }
+        } catch (Throwable $e) {
+            error_log('apuracao filtro: ' . $e->getMessage());
+            return [];
+        }
+        return $this->cacheChavesApur[$op] = array_map('strval', $rows);
+    }
+
+    /**
+     * Balanco da APURACAO da secao de cada eleitor da pagina (para o selo).
+     * Devolve [eleitor_id => ['cad','v6','v7','taxa','pendente','tem']]. E da SECAO: todos da mesma secao
+     * recebem o mesmo numero; nao diz nada sobre o voto da pessoa.
+     */
+    public function balancoDasSecoes(array $ids): array
+    {
+        $ids = array_values(array_unique(array_map('intval', $ids)));
+        if (!$ids) return [];
+        try {
+            $sql = "SELECT e.id, b.cad, b.v6, b.v7, b.taxa, (pp.zona IS NOT NULL) pendente
+                    FROM eleitores e
+                    LEFT JOIN apuracao_agregadas ag ON ag.zona = CAST(e.zona_eleitoral AS UNSIGNED) AND ag.secao = CAST(e.secao AS UNSIGNED)
+                    LEFT JOIN " . self::SQL_BALANCO_SECOES . " b
+                           ON b.zona = CAST(e.zona_eleitoral AS UNSIGNED) AND b.secao = COALESCE(ag.principal, CAST(e.secao AS UNSIGNED))
+                    LEFT JOIN apuracao_pendentes pp ON pp.zona = CAST(e.zona_eleitoral AS UNSIGNED) AND pp.secao = COALESCE(ag.principal, CAST(e.secao AS UNSIGNED))
+                    WHERE e.id IN (" . implode(',', $ids) . ")";
+            $out = [];
+            foreach ($this->db->query($sql)->fetchAll() as $r) {
+                $out[(int)$r['id']] = ['cad' => (int)$r['cad'], 'v6' => $r['v6'] === null ? null : (int)$r['v6'], 'v7' => $r['v7'] === null ? null : (int)$r['v7'],
+                    'taxa' => (float)$r['taxa'], 'pendente' => (bool)$r['pendente'], 'tem' => $r['v6'] !== null];
+            }
+            return $out;
+        } catch (Throwable $e) {
+            error_log('apuracao selo: ' . $e->getMessage());
+            return [];
+        }
+    }
+
     private function montarFiltros(array $usuarioLogado, array $filtros): array
     {
         $params = [];
@@ -230,6 +308,20 @@ class Eleitor
             } elseif (isset(situacoes_tse()[$t])) {
                 $where[] = 'e.tse_situacao = :ftse';
                 $params[':ftse'] = $t;
+            }
+        }
+
+        // Balanco da APURACAO da secao do eleitor (selo + filtro). E da SECAO, nunca do eleitor.
+        if (!empty($filtros['apur'])) {
+            $chaves = $this->chavesSecoesApuracao((string)$filtros['apur']);
+            if ($chaves === null) {
+                // opcao desconhecida: ignora
+            } elseif (!$chaves) {
+                $where[] = '1=0';
+            } else {
+                $in = [];
+                foreach ($chaves as $i => $k) { $in[] = ":apk$i"; $params[":apk$i"] = $k; }
+                $where[] = self::SQL_CHAVE_SECAO . ' IN (' . implode(',', $in) . ')';
             }
         }
 

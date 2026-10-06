@@ -274,9 +274,9 @@ $dentro = $total_geral - $total_fora;
 
 <?php if (!empty($sem_base)): ?>
 <!-- ===== ZONA/SECAO QUE NAO EXISTE NA BASE DO TSE ===== -->
-<div class="al-card" style="border-left:5px solid #b8860b; page-break-inside:avoid;">
+<div class="al-card" style="border-left:5px solid #8a6508; page-break-inside:avoid;">
     <div class="al-card-header" style="flex-wrap:wrap; gap:.4rem;">
-        <h2 class="al-card-title" style="color:#b8860b; margin:0;">
+        <h2 class="al-card-title" style="color:#8a6508; margin:0;">
             <i class="fa-solid fa-triangle-exclamation"></i> Zona/seção que não confere com o TSE
         </h2>
         <span class="text-mute small" style="margin-left:auto;"><?= count($sem_base) ?> eleitor(es)</span>
@@ -309,8 +309,8 @@ $dentro = $total_geral - $total_fora;
                     </td>
                     <td><?= Controller::e($e['telefone']) ?></td>
                     <td class="small"><?= Controller::e($e['numero_titulo']) ?></td>
-                    <td style="text-align:center; color:#b8860b; font-weight:700;"><?= Controller::e($e['zona_eleitoral']) ?></td>
-                    <td style="text-align:center; color:#b8860b; font-weight:700;"><?= Controller::e($e['secao']) ?></td>
+                    <td style="text-align:center; color:#8a6508; font-weight:700;"><?= Controller::e($e['zona_eleitoral']) ?></td>
+                    <td style="text-align:center; color:#8a6508; font-weight:700;"><?= Controller::e($e['secao']) ?></td>
                     <td><?= Controller::e($e['fiscal_nome']) ?></td>
                     <td class="small text-mute"><?= Controller::e($e['coordenador_nome'] ?: '(sem coordenador)') ?></td>
                 </tr>

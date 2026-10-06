@@ -1,6 +1,6 @@
 # Sistema de Gestão de Campanha Política — Alagoas
 
-**Versão atual: 3.0.1** (29/09/2026) — `APP_VERSION` em `config/config.php`.
+**Versão atual: 3.4.0** (05/10/2026) — `APP_VERSION` em `config/config.php`.
 
 Sistema completo em **PHP 7.4 + MySQL** com arquitetura **MVC**, identidade visual da bandeira de Alagoas, hierarquia de usuários (Supervisão / Coordenador / Liderança) e segmentação geográfica.
 
@@ -93,7 +93,7 @@ FLUSH PRIVILEGES;
 Importe o schema:
 
 ```bash
-mysql -u politica -p < database/schema.sql
+mysql -u politica -ppolitica < database/schema.sql
 ```
 
 Isso cria a base `politica`, todas as tabelas, **dados iniciais** (regiões, bairros de Maceió/Arapiraca/Palmeira dos Índios, zonas, tags) e **usuários de teste**:

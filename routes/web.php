@@ -99,6 +99,9 @@ return [
     'GET /relatorios/tse-script'         => 'TseScriptController@tela',
     'GET /relatorios/tse-script/arquivo' => 'TseScriptController@arquivo',
 
+    // Apuracao de votos (resultado oficial do TSE dos candidatos da campanha, so leitura)
+    'GET /apuracao' => 'ApuracaoController@index',
+
     // Projecao de corte: planejamento com limite de eleitores por fiscal (so leitura)
     'GET /projecao-corte' => 'ProjecaoCorteController@index',
 

@@ -45,7 +45,7 @@ function _medalha($i) {
                 <td><strong><?= htmlspecialchars($c['nome']) ?></strong><?php if ((int)$c['ativo'] !== 1): ?> <span class="al-status nao_apto">Inativo</span><?php endif; ?></td>
                 <td style="text-align:center;"><?= (int)$c['qtd_fiscais'] ?></td>
                 <td style="text-align:center; font-weight:700;"><?= $q ?></td>
-                <td style="text-align:center; color:#1e9e57; font-weight:700;"><?= $cf ?></td>
+                <td style="text-align:center; color:#157a42; font-weight:700;"><?= $cf ?></td>
                 <td style="text-align:center;">
                     <div class="al-progress" style="margin-bottom:.2rem;"><div class="al-progress-bar" style="width:<?= $tx ?>%;"></div></div>
                     <span class="small"><?= $tx ?>%</span>
@@ -92,7 +92,7 @@ function _medalha($i) {
                 <td><strong><?= htmlspecialchars($f['nome']) ?></strong><?php if ((int)$f['ativo'] !== 1): ?> <span class="al-status nao_apto">Inativo</span><?php endif; ?></td>
                 <td><?= htmlspecialchars($f['coordenador_nome'] ?? '—') ?></td>
                 <td style="text-align:center; font-weight:700;"><?= $q ?></td>
-                <td style="text-align:center; color:#1e9e57; font-weight:700;"><?= $cf ?></td>
+                <td style="text-align:center; color:#157a42; font-weight:700;"><?= $cf ?></td>
                 <td style="text-align:center;">
                     <div class="al-progress" style="margin-bottom:.2rem;"><div class="al-progress-bar" style="width:<?= $tx ?>%;"></div></div>
                     <span class="small"><?= $tx ?>%</span>

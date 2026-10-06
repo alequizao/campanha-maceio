@@ -8,8 +8,7 @@
 ?>
 <!-- PWA - manifest, theme e cores -->
 <link rel="manifest" href="<?= BASE_URL ?>/manifest.json">
-<meta name="theme-color" content="#2563EB" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#2563EB" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <meta name="application-name" content="Pesquisa">
 <meta name="description" content="Sistema de gestao de campanha politica em Maceio - eleitores, fiscais e relatorios">
@@ -23,7 +22,7 @@
 <!-- iOS / Safari -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pesquisa">
 <link rel="apple-touch-icon" sizes="180x180" href="<?= BASE_URL ?>/icons/apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="167x167" href="<?= BASE_URL ?>/icons/apple-touch-icon-167.png">
@@ -39,5 +38,5 @@
 <link rel="apple-touch-startup-image" href="<?= BASE_URL ?>/icons/splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
 
 <!-- Microsoft Tiles -->
-<meta name="msapplication-TileColor" content="#2563EB">
+<meta name="msapplication-TileColor" content="#FFFFFF">
 <meta name="msapplication-TileImage" content="<?= BASE_URL ?>/icons/icon-192.png">

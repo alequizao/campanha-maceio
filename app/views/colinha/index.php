@@ -36,7 +36,8 @@ $cartao = function (array $c) use ($h, $img, $cells) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Colinha: Samyra do Basto 5544 e André Silva 15444 · Campanha Maceió</title>
 <meta name="description" content="Sua colinha para 4 de outubro: Deputada Federal Samyra do Basto 5544 (PSD) e Deputado Estadual André Silva 15444 (MDB). Treine na urna e imprima.">
-<meta name="theme-color" content="#1d4ed8">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Minha colinha: 5544 e 15444">
 <meta property="og:description" content="Deputada Federal Samyra do Basto 5544 · Deputado Estadual André Silva 15444. Treine na urna e imprima a sua.">
@@ -51,7 +52,7 @@ $cartao = function (array $c) use ($h, $img, $cells) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--az:#2563EB;--az-d:#1d4ed8;--az-e:#1e3a8a;--bg:#f1f5f9;--card:#fff;--txt:#0f172a;--mut:#64748b;--bd:#e2e8f0;--ok:#16a34a;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root{--az:#2563EB;--az-d:#1d4ed8;--az-e:#1e3a8a;--bg:#f1f5f9;--card:#fff;--txt:#0f172a;--mut:#526077;--bd:#e2e8f0;--ok:#16a34a;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -86,7 +87,7 @@ a{color:inherit}
 .btn:active{transform:scale(.985)}
 .btn svg{width:21px;height:21px}
 .btn--az{background:var(--az);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.3)}
-.btn--zap{background:#25d366;color:#fff}
+.btn--zap{background:#0f7a3e;color:#fff}
 .btn--cl{background:#fff;border:1px solid var(--bd);color:var(--txt)}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dupla .btn{font-size:14px}

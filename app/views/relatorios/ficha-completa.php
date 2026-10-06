@@ -162,7 +162,7 @@ JS;
         </a>
         <a href="<?= $url ?>?<?= $qs(['alerta' => 'secao']) ?>"
            class="fc-chip <?= $filtros['alerta'] === 'secao' ? 'ativo' : '' ?>"
-           style="border-color:#F0A202; color:#b57c00;"
+           style="border-color:#F0A202; color:#8a5f00;"
            title="Zona/secao que nao existe na base oficial do TSE">
             <i class="fa-solid fa-location-crosshairs"></i> Zona/seção inexistente
             <strong id="fc-alerta-secao"><?= (int)$alertas['secao'] ?></strong>
@@ -482,14 +482,14 @@ JS;
     background:#eef2fb; border:1px solid #dde4f5; border-radius:6px; padding:.2rem .45rem;
     display:inline-block; color:#12233f;
 }
-.fc-vazio { color:#b00; font-style:italic; font-size:.8rem; }
+.fc-vazio { color:#b00020; font-style:italic; font-size:.8rem; }
 .fc-alertas { display:block; margin-top:.25rem; }
 .fc-alerta { display:inline-flex; align-items:center; gap:.25rem; font-size:.68rem; font-weight:600;
              border:1px solid; border-radius:999px; padding:.05rem .45rem; margin-right:.25rem;
              background:#fff; cursor:help; }
 .fc-badge { display:inline-flex; align-items:center; gap:.3rem; color:#fff; font-size:.7rem;
             font-weight:700; padding:.2rem .55rem; border-radius:999px; white-space:nowrap; }
-.fc-quando { display:block; font-size:.68rem; color:#8a8a8a; margin-top:.2rem; }
+.fc-quando { display:block; font-size:.68rem; color:#5b5b5b; margin-top:.2rem; }
 
 /* Faixa a esquerda = resultado da conferencia, legivel de relance. */
 .fc-conf { border-left:4px solid #d9dde3; }
@@ -513,7 +513,7 @@ JS;
 .fc-btn-ok:hover { background:#157347; color:#fff; }
 /* Biometria: apagado enquanto e so uma pergunta, roxo firme quando esta
    marcado como pendente - da para varrer a coluna e ver quem falta. */
-.fc-btn-bio { color:#8B5CF6; border-color:#ddd0fb; background:#faf7ff; font-size:.72rem; }
+.fc-btn-bio { color:#6d3fd6; border-color:#ddd0fb; background:#faf7ff; font-size:.72rem; }
 .fc-btn-bio:hover { background:#8B5CF6; color:#fff; border-color:#8B5CF6; }
 .fc-btn-bio.ativo { background:#8B5CF6; color:#fff; border-color:#8B5CF6; font-weight:700; }
 .fc-form-bio { margin-top:-.2rem; }
@@ -535,13 +535,13 @@ JS;
 .fc-linha.fc-salvo td { animation: fcFlash 1.4s ease-out; }
 @keyframes fcFlash { from { background:#d8f5dd; } to { background:transparent; } }
 .fc-detalhe { font-size:.75rem; line-height:1.5; max-width:420px; white-space:normal; }
-.fc-detalhe span { color:#777; }
+.fc-detalhe span { color:#5b5b5b; }
 .fc-tudo details summary { cursor:pointer; color:var(--cor-primaria); font-size:.78rem; }
 .fc-barra { height:10px; background:#e9e9e9; border-radius:999px; overflow:hidden; margin:.2rem 0 .8rem; }
 .fc-barra-cheia { height:100%; background:linear-gradient(90deg,#157347,#34C759); }
 .fc-atalhos { display:flex; gap:.4rem; flex-wrap:wrap; }
 .fc-chip { display:inline-flex; align-items:center; gap:.35rem; border:1px solid #ccc; border-radius:999px;
-           padding:.3rem .7rem; font-size:.78rem; text-decoration:none; color:#444; background:#fff; }
+           padding:.3rem .7rem; font-size:.78rem; text-decoration:none; color:#333; background:#fff; }
 .fc-chip strong { background:rgba(0,0,0,.07); border-radius:999px; padding:0 .4rem; }
 .fc-chip.ativo { background:var(--cor-primaria); color:#fff !important; border-color:var(--cor-primaria); }
 .fc-chip.ativo strong { background:rgba(255,255,255,.25); }
@@ -552,7 +552,7 @@ JS;
                            gap:.5rem; flex-wrap:wrap; }
 .fc-atalho-tse > summary::-webkit-details-marker { display:none; }
 .fc-atalho-tse > summary::before { content:"\f0da"; font-family:"Font Awesome 6 Free"; font-weight:900;
-                                   color:#999; transition:transform .15s; }
+                                   color:#6b7280; transition:transform .15s; }
 .fc-atalho-tse[open] > summary::before { transform:rotate(90deg); }
 .fc-atalho-tse kbd { background:#eee; border:1px solid #ccc; border-bottom-width:2px; border-radius:4px;
                      padding:0 .3rem; font-size:.75rem; }
@@ -590,7 +590,7 @@ JS;
     }
     .fc-tabela td::before {
         content: attr(data-rot);
-        color:#888; font-size:.72rem; font-weight:600; text-transform:uppercase;
+        color:#5b5b5b; font-size:.72rem; font-weight:600; text-transform:uppercase;
         letter-spacing:.3px; flex:0 0 auto;
     }
     /* Nome grande no topo do cartao, sem rotulo: e o titulo do bloco. */

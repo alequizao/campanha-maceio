@@ -10,12 +10,13 @@
 
 :root {
     /* ---- Paleta Designi Alequizao ---- */
+    color-scheme: light;
     --cor-primaria:   #2563EB;  /* azul - destaque / item ativo */
     --cor-primaria-d: #1d4ed8;
     --cor-fundo:      #F5F5F5;  /* fundo da pagina */
     --cor-card:       #FFFFFF;  /* cards, sidebar e login */
     --cor-texto:      #333333;  /* texto principal */
-    --cor-texto-sec:  #777777;  /* texto secundario */
+    --cor-texto-sec:  #5B5B5B;  /* texto secundario */
     --cor-acao:       #2B2B2B;  /* botao de acao escuro (grafite) */
     --cor-acao-h:     #1a1a1a;
     --cor-borda:      #ECECEC;  /* bordas / divisores */
@@ -24,22 +25,22 @@
     /* ---- Aliases legados (views usam var(--al-*) inline) ---- */
     --al-azul:       #2B2B2B;
     --al-azul-d:     #1a1a1a;
-    --al-vermelho:   #e74c3c;
+    --al-vermelho:   #C0392B;
     --al-vermelho-d: #c0392b;
     --al-branco:     #FFFFFF;
     --al-cinza-bg:   #F5F5F5;
     --al-cinza-bd:   #ECECEC;
     --al-texto:      #333333;
-    --al-mute:       #777777;
-    --al-sucesso:    #1e9e57;
-    --al-erro:       #e74c3c;
+    --al-mute:       #5B5B5B;
+    --al-sucesso:    #17803F;
+    --al-erro:       #C0392B;
     --al-amarelo:    #f0a020;
 }
 
 * { box-sizing: border-box; }
 
 body {
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     margin: 0;
     background: var(--cor-fundo);
     color: var(--cor-texto);
@@ -152,7 +153,7 @@ body.al-app { background: var(--cor-fundo); }
     transition: background .15s, color .15s;
 }
 .al-logout:hover { background: #fdecec; color: var(--al-vermelho); text-decoration: none; }
-.al-ver { font-size: .74rem; color: #aaa; padding-left: .6rem; }
+.al-ver { font-size: .74rem; color: #666; padding-left: .6rem; }
 
 .al-pwa-install-btn {
     display: inline-flex;
@@ -357,8 +358,8 @@ main.al-main {
 .btn-al-danger:hover { background: var(--al-vermelho); color: #fff; }
 
 .btn-sm { padding: .32rem .7rem; font-size: .82rem; }
-.btn-whatsapp { background: #25D366; color: #fff !important; border-color: #25D366; }
-.btn-whatsapp:hover { background: #1da955; color: #fff; }
+.btn-whatsapp { background: #0F7A3E; color: #fff !important; border-color: #0F7A3E; }
+.btn-whatsapp:hover { background: #0B6232; color: #fff; }
 
 /* =====================================================================
    FORMULARIOS
@@ -440,7 +441,7 @@ main.al-main {
     cursor: pointer;
     border: 1px solid transparent;
 }
-.al-status.confirmado { background: #e6f7ee; color: #1e9e57; }
+.al-status.confirmado { background: #e6f7ee; color: #17803F; }
 .al-status.indeciso   { background: #fff4e0; color: #c47f12; }
 .al-status.nao_apto   { background: #fdecec; color: #d9433a; }
 
@@ -482,7 +483,7 @@ main.al-main {
     border-left: 4px solid var(--cor-primaria);
 }
 .al-tse-box.ok .lbl {
-    font-size: .7rem; font-weight: 700; color: #1e9e57;
+    font-size: .7rem; font-weight: 700; color: #17803F;
     letter-spacing: .5px; text-transform: uppercase;
     margin-bottom: .25rem;
 }
@@ -499,13 +500,13 @@ main.al-main {
     border-radius: 3px;
     position: relative; flex-shrink: 0; box-sizing: border-box; background: transparent;
 }
-.apt.on  { color: #1e9e57; }
+.apt.on  { color: #17803F; }
 .apt.off { color: #B0B6BD; }
 .apt-toggle { cursor: pointer; user-select: none; }
 .apt-toggle.busy { opacity: .5; pointer-events: none; }
 .al-status-flash { animation: alStatusFlash 1.2s ease; }
 @keyframes alStatusFlash { 0% { box-shadow: 0 0 0 0 rgba(30,158,87,.6); } 100% { box-shadow: 0 0 0 10px rgba(30,158,87,0); } }
-.apt.on .apt-box { background: #1e9e57; border-color: #1e9e57; }
+.apt.on .apt-box { background: #17803F; border-color: #17803F; }
 .apt.on .apt-box::after {
     content: ""; position: absolute; left: 2px; top: -1px;
     width: 5px; height: 9px;
@@ -524,7 +525,7 @@ main.al-main {
     border-left-width: 4px;
     font-size: .92rem;
 }
-.al-flash.success { background: #e6f7ee; color: #1e9e57; border-left-color: #1e9e57; }
+.al-flash.success { background: #e6f7ee; color: #17803F; border-left-color: #17803F; }
 .al-flash.error   { background: #fdecec; color: #d9433a; border-left-color: #d9433a; }
 .al-flash.info    { background: #fff4e0; color: #c47f12; border-left-color: var(--cor-primaria); }
 
@@ -534,7 +535,7 @@ main.al-main {
 .al-login-bg {
     min-height: 100vh;
     display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg, #0033A0 0%, #002577 100%);
+    background: linear-gradient(135deg, #EEF3FF 0%, #F5F5F5 100%);
     padding: 1rem;
 }
 .al-login-card {
@@ -543,7 +544,7 @@ main.al-main {
     padding: 2.25rem;
     width: 100%;
     max-width: 400px;
-    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    box-shadow: 0 12px 36px rgba(15,23,42,.12); border: 1px solid var(--cor-borda);
     border-top: 5px solid #C8102E;
 }
 .al-login-card h1 {
@@ -687,7 +688,7 @@ main.al-main {
 .al-pag-btn:hover { background: #eef4ff; border-color: var(--cor-primaria); color: var(--cor-primaria-d); }
 .al-pag-btn.is-active { background: var(--cor-primaria); border-color: var(--cor-primaria); color: #fff; cursor: default; }
 .al-pag-btn.is-disabled { opacity: .45; pointer-events: none; cursor: not-allowed; }
-.al-pag-elip { display: inline-flex; align-items: center; min-width: 18px; padding: 0 .3rem; color: #bbb; font-weight: 700; }
+.al-pag-elip { display: inline-flex; align-items: center; min-width: 18px; padding: 0 .3rem; color: #666; font-weight: 700; }
 .al-pag-perpage { display: flex; align-items: center; gap: .5rem; color: var(--cor-texto-sec); font-size: .85rem; }
 .al-pag-perpage select { padding: .35rem .5rem; font-size: .85rem; }
 
@@ -868,21 +869,20 @@ main.al-main {
    estilo para as outras paginas.
    ===================================================================== */
 .al-painel-ios {
-    --ios-azul:   #007AFF;
-    --ios-verde:  #34C759;
+    --ios-azul:   #0B5FD9;
+    --ios-verde:  #1B7F37;
     --ios-verm:   #FF3B30;
     --ios-laran:  #FF9500;
     --ios-fundo:  #F2F2F7;
     --ios-card:   #FFFFFF;
     --ios-txt:    #1C1C1E;
-    --ios-txt2:   #8E8E93;
+    --ios-txt2:   #636366;
     --ios-linha:  #E5E5EA;
     --ios-raio:   14px;
 
     background: var(--ios-fundo);
     color: var(--ios-txt);
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter',
-                 'Segoe UI', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     letter-spacing: -.011em;
     margin: -1rem;            /* encosta nas bordas, como app */
@@ -959,7 +959,7 @@ main.al-main {
 .al-painel-ios .ios-grupo > .ios-fiscal:last-child { border-bottom: 0; }
 .al-painel-ios .ios-avatar {
     width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%;
-    background: linear-gradient(160deg, #5AC8FA, #007AFF);
+    background: linear-gradient(160deg, #3B8EEA, #0B5FD9);
     color: #fff; font-weight: 600; font-size: 1.05rem;
     display: flex; align-items: center; justify-content: center;
 }
@@ -977,12 +977,12 @@ main.al-main {
 
 /* Botao redondo de acao (Visualizar / imprimir) */
 .al-painel-ios .ios-acao {
-    border: 0; background: rgba(0,122,255,.1); color: var(--ios-azul);
+    border: 0; background: rgba(11,95,217,.1); color: var(--ios-azul);
     border-radius: 999px; padding: .45rem .9rem; font-size: .88rem;
     font-weight: 600; text-decoration: none; white-space: nowrap;
     display: inline-flex; align-items: center; gap: .35rem; cursor: pointer;
 }
-.al-painel-ios .ios-acao:active { background: rgba(0,122,255,.22); }
+.al-painel-ios .ios-acao:active { background: rgba(11,95,217,.22); }
 .al-painel-ios .ios-acao.cinza { background: rgba(118,118,128,.12); color: var(--ios-txt2); }
 
 /* ---- Cartao do eleitor ---- */
@@ -1062,7 +1062,7 @@ main.al-main {
 }
 
 /* ---- Modo escuro do aparelho ---- */
-@media (prefers-color-scheme: dark) {
+@media not all { /* dark desativado (tema claro fixo): prefers-color-scheme: dark */ /* TEMA CLARO FIXO: bloco escuro desativado */
     .al-painel-ios {
         --ios-fundo: #000000; --ios-card: #1C1C1E; --ios-txt: #FFFFFF;
         --ios-txt2: #8E8E93;  --ios-linha: #38383A;
@@ -1354,15 +1354,15 @@ a, button, summary, .al-card { -webkit-tap-highlight-color: transparent; }
 
 :root {
     /* Paleta do sistema iOS (light) */
-    --ios-azul:      #007AFF;
-    --ios-azul-esc:  #0062CC;
-    --ios-verde:     #34C759;
-    --ios-vermelho:  #FF3B30;
+    --ios-azul:      #0B5FD9;
+    --ios-azul-esc:  #084AA8;
+    --ios-verde:     #1B7F37;
+    --ios-vermelho:  #D0201A;
     --ios-laranja:   #FF9500;
     --ios-cinza-bg:  #F2F2F7;   /* fundo agrupado */
     --ios-cinza-2:   #E5E5EA;
     --ios-rotulo:    #1C1C1E;
-    --ios-rotulo-2:  #8E8E93;   /* secundario */
+    --ios-rotulo-2:  #636366;   /* secundario */
     --ios-linha:     rgba(60,60,67,.29);  /* hairline separator */
     --ios-preenche:  rgba(118,118,128,.12); /* fundo de campo */
     --ios-raio:      16px;
@@ -1377,15 +1377,14 @@ a, button, summary, .al-card { -webkit-tap-highlight-color: transparent; }
     --cor-borda:      var(--ios-linha);
     --raio:           var(--ios-raio);
     --al-azul:        var(--ios-azul);
-    --al-sucesso:     #248A3D;
+    --al-sucesso:     #17803F;
     --al-erro:        var(--ios-vermelho);
     --al-amarelo:     var(--ios-laranja);
 }
 
 /* ---- Tipografia do sistema ------------------------------------------ */
 body, .btn-al, .al-input, .al-select, .al-textarea, button, input, select, textarea {
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
-                 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 body { -webkit-font-smoothing: antialiased; letter-spacing: -.01em; }
 
@@ -1416,7 +1415,7 @@ body { -webkit-font-smoothing: antialiased; letter-spacing: -.01em; }
     border-right: .5px solid var(--ios-linha);
 }
 .al-menu a { border-radius: 10px; font-weight: 500; }
-.al-menu a.active { box-shadow: 0 2px 8px rgba(0,122,255,.3); }
+.al-menu a.active { box-shadow: 0 2px 8px rgba(11,95,217,.3); }
 
 /* ---- Cards no estilo "inset grouped" -------------------------------- */
 .al-card {
@@ -1444,7 +1443,7 @@ body { -webkit-font-smoothing: antialiased; letter-spacing: -.01em; }
     color: var(--ios-azul);
     border: none;
 }
-.btn-al-outline:hover { background: rgba(0,122,255,.12); color: var(--ios-azul); }
+.btn-al-outline:hover { background: rgba(11,95,217,.12); color: var(--ios-azul); }
 .btn-al-secondary, .btn-acao { background: var(--ios-rotulo); }
 .btn-al-danger { background: var(--ios-preenche); color: var(--ios-vermelho); border: none; }
 .btn-al-danger:hover { background: rgba(255,59,48,.12); color: var(--ios-vermelho); }
@@ -1459,7 +1458,7 @@ body { -webkit-font-smoothing: antialiased; letter-spacing: -.01em; }
 }
 .al-input:focus, .al-select:focus, .al-textarea:focus {
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(0,122,255,.22);
+    box-shadow: 0 0 0 3px rgba(11,95,217,.22);
 }
 .al-input::placeholder { color: var(--ios-rotulo-2); }
 .al-form-group label {
@@ -1489,7 +1488,7 @@ body { -webkit-font-smoothing: antialiased; letter-spacing: -.01em; }
 }
 .al-table tbody td { border-bottom: .5px solid var(--ios-linha); }
 .al-table tbody tr:nth-child(even) { background: transparent; }
-.al-table tbody tr:hover { background: rgba(0,122,255,.05); }
+.al-table tbody tr:hover { background: rgba(11,95,217,.05); }
 .al-table tbody tr:last-child td { border-bottom: none; }
 
 /* ---- Pilulas de status (iOS usa fundo suave + texto forte) ---------- */
@@ -1506,7 +1505,7 @@ details.al-abre > summary {
     border-radius: 999px;
 }
 details.al-abre > summary:hover,
-details.al-abre[open] > summary { background: rgba(0,122,255,.12); border: none; }
+details.al-abre[open] > summary { background: rgba(11,95,217,.12); border: none; }
 details.al-abre > .al-abre-corpo { border-top: .5px solid var(--ios-linha); }
 
 /* ---- Flash como "banner" iOS ---------------------------------------- */
@@ -1561,12 +1560,12 @@ details.al-abre > .al-abre-corpo { border-top: .5px solid var(--ios-linha); }
 }
 
 /* ---- Rolagem com inercia e sem realce de toque ---------------------- */
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
 body { overscroll-behavior-y: none; }
 a, button, summary { -webkit-tap-highlight-color: transparent; }
 
 /* ---- Modo escuro do iPhone ------------------------------------------ */
-@media (prefers-color-scheme: dark) {
+@media not all { /* dark desativado (tema claro fixo): prefers-color-scheme: dark */ /* TEMA CLARO FIXO: bloco escuro desativado */
     :root {
         --ios-cinza-bg: #000000;
         --ios-rotulo:   #F2F2F7;
@@ -1580,7 +1579,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
     .al-topbar   { background: rgba(28,28,30,.72); }
     .al-sidebar  { background: rgba(28,28,30,.86); }
     .ios-tabbar  { background: rgba(28,28,30,.86); }
-    .al-table tbody tr:hover { background: rgba(0,122,255,.14); }
+    .al-table tbody tr:hover { background: rgba(11,95,217,.14); }
     .al-input, .al-select, .al-textarea { color: var(--ios-rotulo); }
     .al-input:focus, .al-select:focus, .al-textarea:focus { background: #2C2C2E; }
 }
@@ -1668,3 +1667,18 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
     /* imagem de exemplo ainda nao carregada nao pode virar um link de 2px */
     .rel-exemplo img { min-height: 120px; background: var(--ios-preenche); }
 }
+
+/* =====================================================================
+   TEMA CLARO v3.5 - correcoes de contraste (WCAG AA) e fonte unica Inter
+   ===================================================================== */
+html { color-scheme: light; }
+body, button, input, select, textarea { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+.al-form-group label .req, .req { color: #B42318; }
+.al-status.indeciso { color: #8A3D00; }
+.al-status.confirmado { color: #14632F; }
+.btn-al-danger, .btn-al-outline.btn-al-danger { color: #B42318; }
+.btn-al-outline { color: var(--cor-primaria-d); }
+a { color: var(--cor-primaria-d); }
+small, .al-muted, .al-mute { color: var(--cor-texto-sec); }
+.al-topbar-title small { color: var(--cor-texto-sec); }
+.al-menu-sep { margin: .9rem 1.25rem .3rem; padding-top: .7rem; border-top: 1px solid var(--cor-borda); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--cor-texto-sec); }

@@ -17,7 +17,7 @@
 -- Este script arruma os registros ja gravados. Usa BINARY para
 -- distinguir grafias que a collation do banco trata como iguais.
 -- Faca backup antes:
---   mysqldump -upolitica -p politica usuarios > backup-usuarios.sql
+--   mysqldump -upolitica -ppolitica politica usuarios > backup-usuarios.sql
 -- ============================================================
 
 UPDATE usuarios SET cidade = 'Maceió'            WHERE BINARY cidade IN ('MaceiÓ', 'Maceio', 'MACEIÓ', 'MACEIO', 'maceio');

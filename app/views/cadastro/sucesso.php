@@ -15,8 +15,8 @@ $papel = $tipoNovo === 'coordenador' ? 'Coordenador' : 'Fiscal';
 <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
 <style>
   body.cad-bg { min-height:100vh; background:var(--cor-fundo); margin:0; display:flex; align-items:center; justify-content:center; padding:2rem 1rem; }
-  .cad-card { background:#fff; border:1px solid var(--cor-borda); border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.10); width:100%; max-width:460px; padding:2.5rem 2rem; text-align:center; }
-  .cad-ok { width:72px; height:72px; border-radius:50%; background:#e6f7ee; color:#1e9e57; display:inline-flex; align-items:center; justify-content:center; font-size:2rem; margin-bottom:1rem; }
+  .cad-card { background:var(--cor-card); border:1px solid var(--cor-borda); border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.10); width:100%; max-width:460px; padding:2.5rem 2rem; text-align:center; }
+  .cad-ok { width:72px; height:72px; border-radius:50%; background:#e6f7ee; color:#137a40; display:inline-flex; align-items:center; justify-content:center; font-size:2rem; margin-bottom:1rem; }
 </style>
 </head>
 <body class="cad-bg">

@@ -56,6 +56,7 @@ $inicial      = $user ? strtoupper(substr($user['nome'], 0, 1)) : '';
         <?php else: ?>
             <a href="<?= BASE_URL ?>/dashboard"        class="<?= _ativa('/dashboard', $rotaAtual) ?>"><i class="fa-solid fa-gauge"></i> Dashboard</a>
             <a href="<?= BASE_URL ?>/colinha" class="<?= _ativa('/colinha', $rotaAtual) ?>"><i class="fa-solid fa-check-to-slot"></i> Colinha</a>
+            <a href="<?= BASE_URL ?>/apuracao" class="<?= _ativa('/apuracao', $rotaAtual) ?>"><i class="fa-solid fa-square-poll-vertical"></i> Apuração</a>
             <?php if (in_array($user['tipo'], ['supervisao','master'], true)): ?>
                 <a href="<?= BASE_URL ?>/mapa-ra"      class="<?= _ativa('/mapa-ra', $rotaAtual) ?>"><i class="fa-solid fa-map-location-dot"></i> Mapa RA</a>
             <?php endif; ?>

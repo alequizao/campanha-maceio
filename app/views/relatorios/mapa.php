@@ -44,16 +44,16 @@ if (!empty($ra_id)) {
     --azul-d:   #002577;
     --vermelho: #C8102E;
     --texto:    #1F2937;
-    --mute:     #6B7280;
+    --mute:     #5B6472;
     --linha:    #E1E5EA;
     --sucesso:  #1B7E34;
-    --amarelo:  #B8860B;
+    --amarelo:  #8A6400;
     --bg:       #F8FAFC;
 }
 
 html, body {
     margin: 0; padding: 0;
-    font-family: 'Segoe UI', 'Helvetica Neue', Roboto, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     color: var(--texto);
     font-size: 10.5pt;
     line-height: 1.45;
@@ -117,7 +117,9 @@ html, body {
     gap: .55rem;
     margin-bottom: 1.1rem;
 }
+@media (max-width:640px){ .resumo { grid-template-columns: repeat(2, 1fr); } }
 .kpi {
+    min-width: 0;
     border: 1px solid var(--linha);
     border-left: 4px solid var(--azul);
     background: #fff;
@@ -131,6 +133,7 @@ html, body {
 .kpi.bad   { border-left-color: var(--vermelho); } .kpi.bad  .v { color: var(--vermelho); }
 
 /* Tabela de resumo */
+@media (max-width:640px){ .tab-resumo { display:block; overflow-x:auto; } }
 .tab-resumo {
     width: 100%;
     border-collapse: collapse;

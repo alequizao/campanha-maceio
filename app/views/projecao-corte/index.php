@@ -23,9 +23,9 @@ $maxE = $coords ? max(array_column($coords, 'eleitores')) : 0;
 .pc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin-bottom:1rem;}
 .pc-card{background:#fff;border-radius:12px;padding:.8rem .9rem;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:5px solid var(--cor-primaria);}
 .pc-card .n{font-size:1.6rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;}
-.pc-card .l{font-size:.72rem;color:#6b7280;text-transform:uppercase;letter-spacing:.4px;}
+.pc-card .l{font-size:.72rem;color:var(--cor-texto-sec);text-transform:uppercase;letter-spacing:.4px;}
 .pc-card.corte{border-color:#dc2626}.pc-card.corte .n{color:#dc2626}
-.pc-card.fica{border-color:#1e9e57}.pc-card.fica .n{color:#1e9e57}
+.pc-card.fica{border-color:#1e9e57}.pc-card.fica .n{color:#15803d}
 .pc-filtros{display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end;}
 .pc-filtros label.t{display:block;font-size:.8rem;color:#6b7280;margin-bottom:.2rem;}
 .pc-coords{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:.7rem;font-size:.85rem;}
@@ -35,10 +35,10 @@ $maxE = $coords ? max(array_column($coords, 'eleitores')) : 0;
 .pc-barra{position:relative;height:8px;border-radius:4px;background:#e5e7eb;min-width:90px;overflow:hidden;}
 .pc-barra i{position:absolute;left:0;top:0;bottom:0;background:#1e9e57;border-radius:4px 0 0 4px;}
 .pc-barra b{position:absolute;top:0;bottom:0;background:#dc2626;}
-.pc-leg{display:flex;gap:1rem;font-size:.78rem;color:#6b7280;flex-wrap:wrap;}
+.pc-leg{display:flex;gap:1rem;font-size:.78rem;color:var(--cor-texto-sec);flex-wrap:wrap;}
 .pc-leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3rem;vertical-align:-1px;background:var(--c);}
 .pc-corte{color:#dc2626;font-weight:700;}
-.pc-ok{color:#1e9e57;font-weight:600;}
+.pc-ok{color:#15803d;font-weight:600;}
 .pc-alerta{color:#b45309;font-weight:600;}
 .pc-det summary{cursor:pointer;color:var(--cor-primaria-d);font-size:.85rem;}
 .pc-det table{margin-top:.4rem;}
@@ -50,9 +50,9 @@ $maxE = $coords ? max(array_column($coords, 'eleitores')) : 0;
 .pc-alt:hover{border-color:var(--cor-primaria);}
 .pc-alt.sel{border:2px solid var(--cor-primaria);background:#f5f9ff;}
 .pc-alt .t{font-weight:600;font-size:.88rem;}
-.pc-alt .t em{font-style:normal;font-size:.7rem;background:var(--cor-primaria);color:#fff;border-radius:6px;padding:.05rem .35rem;margin-left:.25rem;vertical-align:1px;}
+.pc-alt .t em{font-style:normal;font-size:.7rem;background:var(--cor-primaria-d);color:#fff;border-radius:6px;padding:.05rem .35rem;margin-left:.25rem;vertical-align:1px;}
 .pc-alt-n{font-size:1.35rem;font-variant-numeric:tabular-nums;}
-.pc-alt-n small{font-size:.8rem;color:#6b7280;}
+.pc-alt-n small{font-size:.8rem;color:var(--cor-texto-sec);}
 .pc-alt-l{font-size:.8rem;color:#4b5563;}
 /* Celular: cada coordenador vira um cartao com os numeros em grade. */
 @media(max-width:820px){

@@ -68,7 +68,7 @@ function _exemplo(string $slug, string $legenda = 'Exemplo da tela'): string {
 
     <div class="al-card rel-card" data-busca="painel de pesquisa ligar ligacoes rodada telefone celular offline">
         <div class="rel-topo">
-            <div class="rel-ic" style="background:#e6f7ee;color:#1e9e57;"><i class="fa-solid fa-phone-volume"></i></div>
+            <div class="rel-ic" style="background:#e6f7ee;color:#157347;"><i class="fa-solid fa-phone-volume"></i></div>
             <h3>Painel de pesquisa</h3>
         </div>
         <p class="rel-resumo">A tela de trabalho da rodada: abra o fiscal, toque no número para ligar e marque o que aconteceu.</p>
@@ -89,7 +89,7 @@ function _exemplo(string $slug, string $legenda = 'Exemplo da tela'): string {
 <?php if ($sup): ?>
     <div class="al-card rel-card" data-busca="folha de pesquisa telefonista papel impressao pdf call center a4">
         <div class="rel-topo">
-            <div class="rel-ic" style="background:#fdecec;color:#d9433a;"><i class="fa-solid fa-file-lines"></i></div>
+            <div class="rel-ic" style="background:#fdecec;color:#C8102E;"><i class="fa-solid fa-file-lines"></i></div>
             <h3>Folha de pesquisa para telefonista</h3>
         </div>
         <p class="rel-resumo">A folha em papel, por fiscal, com os eleitores já preenchidos e espaço para anotar o resultado.</p>
@@ -216,7 +216,7 @@ function _exemplo(string $slug, string $legenda = 'Exemplo da tela'): string {
 
     <div class="al-card rel-card" data-busca="desempenho ranking equipe melhores coordenadores taxa confirmacao">
         <div class="rel-topo">
-            <div class="rel-ic" style="background:#fff4e0;color:#c47f12;"><i class="fa-solid fa-ranking-star"></i></div>
+            <div class="rel-ic" style="background:#fff4e0;color:#9a5f00;"><i class="fa-solid fa-ranking-star"></i></div>
             <h3>Desempenho da equipe</h3>
         </div>
         <p class="rel-resumo">O ranking acumulado: quem cadastrou mais, quantos confirmou e a taxa de confirmação.</p>
@@ -300,7 +300,7 @@ function _exemplo(string $slug, string $legenda = 'Exemplo da tela'): string {
 
     <div class="al-card rel-card" data-busca="contatos dos fiscais agenda telefonica whatsapp ligar telefone">
         <div class="rel-topo">
-            <div class="rel-ic" style="background:#e6f7ee;color:#25D366;"><i class="fa-solid fa-address-book"></i></div>
+            <div class="rel-ic" style="background:#e6f7ee;color:#128C4A;"><i class="fa-solid fa-address-book"></i></div>
             <h3>Contatos dos fiscais</h3>
         </div>
         <p class="rel-resumo">A agenda telefônica da equipe, por coordenador, pronta para ligar ou abrir o WhatsApp.</p>
@@ -469,7 +469,7 @@ function _exemplo(string $slug, string $legenda = 'Exemplo da tela'): string {
 
     <div class="al-card rel-card" data-busca="relatorio estrategico pdf apresentacao capa graficos documento oficial">
         <div class="rel-topo">
-            <div class="rel-ic" style="background:#fdecec;color:#d9433a;"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="rel-ic" style="background:#fdecec;color:#C8102E;"><i class="fa-solid fa-file-pdf"></i></div>
             <h3>Relatório estratégico em PDF</h3>
         </div>
         <p class="rel-resumo">Documento pronto para apresentação: capa, sumário executivo, gráficos e tabelas.</p>
@@ -493,7 +493,7 @@ function _exemplo(string $slug, string $legenda = 'Exemplo da tela'): string {
 
     <div class="al-card rel-card" data-busca="exportar csv excel planilha filtros bairro zona status">
         <div class="rel-topo">
-            <div class="rel-ic" style="background:#e6f7ee;color:#1e9e57;"><i class="fa-solid fa-file-csv"></i></div>
+            <div class="rel-ic" style="background:#e6f7ee;color:#157347;"><i class="fa-solid fa-file-csv"></i></div>
             <h3>Exportar eleitores em planilha</h3>
         </div>
         <p class="rel-resumo">Planilhas filtradas por bairro, região, zona, status ou fiscal, prontas para o Excel.</p>

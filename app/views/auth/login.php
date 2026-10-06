@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Login - <?= APP_NAME ?></title>
 <?php include VIEW_PATH . '/layouts/pwa_meta.php'; ?>
-<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=<?= APP_VERSION ?>">
 <script>const BASE_URL = '<?= BASE_URL ?>';</script>
 <?php include VIEW_PATH . '/layouts/pwa_install.php'; ?>
 </head>
@@ -21,13 +22,13 @@
             <div style="position:absolute; top:6px; left:6px; right:6px; bottom:6px;
                         background:#FFFFFF; border-radius:12px;
                         display:flex; align-items:center; justify-content:center;
-                        font-family:'Segoe UI', Roboto, sans-serif;
+                        font-family:inherit;
                         font-weight:900; font-size:42px; color:#0033A0;
                         letter-spacing:-2px; line-height:1;">M</div>
         </div>
     </div>
 
-    <h1></h1>
+    <h1><?= htmlspecialchars(APP_NAME) ?></h1>
     <p class="subtitle">Maceio - AL</p>
 
     <?php if (!empty($erro)): ?>

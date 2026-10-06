@@ -23,7 +23,7 @@ $rotulos = ['7'=>'Últimos 7 dias','15'=>'Últimos 15 dias','30'=>'Últimos 30 d
 .pg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin-bottom:1rem;}
 .pg-card{background:#fff;border-radius:12px;padding:.8rem .9rem;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:5px solid var(--cor-primaria);}
 .pg-card .n{font-size:1.6rem;font-weight:800;line-height:1.1;}
-.pg-card .l{font-size:.72rem;color:#6b7280;text-transform:uppercase;letter-spacing:.4px;}
+.pg-card .l{font-size:.72rem;color:var(--cor-texto-sec);text-transform:uppercase;letter-spacing:.4px;}
 .pg-graf{display:flex;align-items:flex-end;gap:2px;height:110px;padding:.4rem 0;overflow-x:auto;}
 .pg-graf div{flex:1 0 6px;background:var(--cor-primaria);border-radius:3px 3px 0 0;min-height:2px;opacity:.85;}
 .pg-graf div:hover{opacity:1;}
@@ -97,8 +97,8 @@ $rotulos = ['7'=>'Últimos 7 dias','15'=>'Últimos 15 dias','30'=>'Últimos 30 d
 <div class="pg-cards">
     <div class="pg-card"><div class="n"><?= (int)$totais['no_periodo'] ?></div><div class="l">Cadastros no período</div></div>
     <div class="pg-card"><div class="n"><?= $totais['media_dia'] ?></div><div class="l">Média por dia</div></div>
-    <div class="pg-card" style="border-color:#1e9e57"><div class="n" style="color:#1e9e57"><?= (int)$totais['ativos'] ?></div><div class="l">Fiscais em atividade</div></div>
-    <div class="pg-card" style="border-color:#e0a800"><div class="n" style="color:#b98700"><?= (int)$totais['parados'] ?></div><div class="l">Parados no período</div></div>
+    <div class="pg-card" style="border-color:#157a42"><div class="n" style="color:#157a42"><?= (int)$totais['ativos'] ?></div><div class="l">Fiscais em atividade</div></div>
+    <div class="pg-card" style="border-color:#e0a800"><div class="n" style="color:#8a6100"><?= (int)$totais['parados'] ?></div><div class="l">Parados no período</div></div>
     <div class="pg-card"><div class="n"><?= (int)$totais['total'] ?></div><div class="l">Base total</div></div>
     <?php if ($totais['pct_meta'] !== null): ?>
     <div class="pg-card"><div class="n"><?= $totais['pct_meta'] ?>%</div><div class="l">Da meta (<?= (int)$totais['meta'] ?>)</div></div>
@@ -202,7 +202,7 @@ $rotulos = ['7'=>'Últimos 7 dias','15'=>'Últimos 15 dias','30'=>'Últimos 30 d
                         <div class="small" style="color:#C8102E;">−<?= (int)$f['excluidos'] ?></div>
                     <?php endif; ?>
                 </td>
-                <td class="pg-esconde-mob" style="text-align:center;color:#1e9e57;font-weight:700;"><?= (int)$f['confirmados'] ?></td>
+                <td class="pg-esconde-mob" style="text-align:center;color:#157a42;font-weight:700;"><?= (int)$f['confirmados'] ?></td>
                 <td style="text-align:center;">
                     <?php if ($ehSup || $usuario['tipo']==='coordenador'): ?>
                     <form method="post" action="<?= BASE_URL ?>/relatorios/progresso/meta" style="display:inline;">
@@ -233,9 +233,9 @@ $rotulos = ['7'=>'Últimos 7 dias','15'=>'Últimos 15 dias','30'=>'Últimos 30 d
                     <?php if ($f['dias_sem_cadastrar'] === null): ?>
                         <span class="text-mute small">nunca cadastrou</span>
                     <?php elseif ((int)$f['dias_sem_cadastrar'] <= 0): ?>
-                        <span style="color:#1e9e57;font-weight:700;">hoje</span>
+                        <span style="color:#157a42;font-weight:700;">hoje</span>
                     <?php else: $d=(int)$f['dias_sem_cadastrar']; ?>
-                        <span style="<?= $d>=7?'color:#C8102E;font-weight:700;':($d>=3?'color:#b98700;font-weight:700;':'') ?>"><?= $d ?> dia<?= $d>1?'s':'' ?></span>
+                        <span style="<?= $d>=7?'color:#C8102E;font-weight:700;':($d>=3?'color:#8a6100;font-weight:700;':'') ?>"><?= $d ?> dia<?= $d>1?'s':'' ?></span>
                     <?php endif; ?>
                 </td>
             </tr>

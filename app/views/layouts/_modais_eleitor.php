@@ -152,7 +152,7 @@ $podeRemanejar  = in_array($usuario['tipo'], ['supervisao','master','coordenador
     <form method="post" action="<?= BASE_URL ?>/eleitores/contato" id="frm-contato" data-ajax data-manter-aberto>
       <input type="hidden" name="_csrf" value="<?= Controller::e($_SESSION['_csrf']) ?>">
       <input type="hidden" name="eleitor_id" id="mfc-id" value="">
-      <div class="al-modal-body" style="border-top:1px solid #e2e8f0;">
+      <div class="al-modal-body" style="border-top:1px solid var(--cor-borda);">
         <label class="al-label-forte">Registrar um contato</label>
         <div class="al-form-row">
           <div class="al-form-group">

@@ -137,6 +137,17 @@ if (!$parcial):
                     <option value="0" <?= (($filtros['federal'] ?? '')==='0'?'selected':'') ?>>Nao</option>
                 </select>
             </div>
+            <div class="al-form-group">
+                <label title="Balanço da apuração do TSE na SEÇÃO do eleitor (não é o voto da pessoa)">Apuração da seção</label>
+                <select name="apur" class="al-select" data-ajax-auto>
+                    <option value="">Todas</option>
+                    <?php foreach (['baixa6' => 'Baixa cobertura — Samyra (< 50%)', 'baixa7' => 'Baixa cobertura — André (< 50%)',
+                                    'excesso6' => 'Mais votos que cadastrados — Samyra', 'excesso7' => 'Mais votos que cadastrados — André',
+                                    'pendente' => 'Seção sem boletim no TSE'] as $k => $rot): ?>
+                        <option value="<?= $k ?>" <?= (($filtros['apur'] ?? '') === $k ? 'selected' : '') ?>><?= $rot ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
         </div>
         <?php if (!empty($pode_ver_excluidos)): ?>
         <?php /* CAIXA "MOSTRAR EXCLUIDOS"
@@ -217,7 +228,11 @@ if (!$parcial):
 })();
 </script>
 <style>
-.al-secao-zona-hint { color:#94a3b8; font-size:.78em; }
+.al-secao-zona-hint { color:#64748b; font-size:.78em; }
+.apt.on{color:#15803d;}.apt.off{color:#6b7280;}.al-pag-elip{color:#6b7280;}
+.sel-apur{display:flex;flex-wrap:wrap;gap:.2rem .3rem;margin-top:.25rem;}
+.sel-apur .ch{font-size:.68rem;font-weight:700;padding:.08rem .45rem;border-radius:999px;white-space:nowrap;background:#e5e7eb;color:#374151;cursor:help;}
+.sel-apur .ch.verde{background:#dcfce7;color:#166534;}.sel-apur .ch.amarelo{background:#fef3c7;color:#92400e;}.sel-apur .ch.vermelho{background:#fee2e2;color:#991b1b;}
 </style>
 
 <?php endif; /* fim do cabecalho + filtros (so no modo pagina inteira) */ ?>
@@ -290,6 +305,22 @@ if (!$parcial):
                                 <?= Controller::e($e['local_votacao']) ?>
                             </div>
                         <?php endif; ?>
+                        <?php /* SELO DA APURACAO: balanco da SECAO (igual para todos da secao), nunca o voto do eleitor. */
+                        $bs = $balanco_secao[(int)$e['id']] ?? null;
+                        if ($bs && $bs['pendente']): ?>
+                            <div class="sel-apur"><span class="ch" title="O TSE ainda não publicou o boletim de urna desta seção.">Seção sem boletim</span></div>
+                        <?php elseif ($bs && $bs['tem'] && $bs['cad'] > 0):
+                            $nomes = [6 => 'Samyra', 7 => 'André']; $chips = [];
+                            foreach ([6 => $bs['v6'], 7 => $bs['v7']] as $cg => $vt) {
+                                $b = ApuracaoController::balanco((float)$bs['cad'], (float)$vt, $bs['taxa']);
+                                [$cl] = ApuracaoController::semaforo($b['cob']);
+                                $tip = $nomes[$cg] . ': ' . $vt . ' voto(s) na seção; ' . $bs['cad'] . ' cadastrado(s) da campanha nela'
+                                     . ($vt > $bs['cad'] ? ' (votos acima dos cadastrados)' : ' (pelo menos ' . (int)round($b['min']) . ' sem voto nele)')
+                                     . '. Balanço da SEÇÃO — não diz como este eleitor votou.';
+                                $chips[] = '<span class="ch ' . $cl . '" title="' . Controller::e($tip) . '">' . $nomes[$cg] . ' ' . ($b['cob'] === null ? '—' : round($b['cob'] * 100) . '%') . ($vt > $bs['cad'] ? ' ↑' : '') . '</span>';
+                            }
+                            echo '<div class="sel-apur">' . implode('', $chips) . '</div>';
+                        endif; ?>
                     </td>
                     <td>
                         <div class="apt-list">

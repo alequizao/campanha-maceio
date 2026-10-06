@@ -22,7 +22,101 @@ class MapaRaController extends Controller
             'total_tse'       => $dados['total_tse'],
             'total_secoes_tse'=> $dados['total_secoes_tse'],
             'total_cadastros' => $dados['total_cadastros'],
+            'apur'            => self::dadosApuracao($dados['ras']),
         ], false);
+    }
+
+    /** Minusculo, sem acento, sem sinais e sem o algarismo romano final (Benedito Bentes I/II -> benedito bentes). */
+    private static function normBairro(string $n): string
+    {
+        $n = mb_strtolower(trim($n), 'UTF-8');
+        $n = strtr($n, ['á'=>'a','à'=>'a','â'=>'a','ã'=>'a','ä'=>'a','é'=>'e','ê'=>'e','è'=>'e','í'=>'i','î'=>'i','ó'=>'o','ô'=>'o','õ'=>'o','ö'=>'o','ú'=>'u','û'=>'u','ü'=>'u','ç'=>'c']);
+        $n = preg_replace('/[^a-z0-9 ]+/', ' ', $n);
+        $n = preg_replace('/\s+(i{1,3}|iv|v)$/', '', trim($n));
+        return trim(preg_replace('/\s+/', ' ', $n));
+    }
+
+    private static function distKm(float $la1, float $lo1, float $la2, float $lo2): float
+    {
+        $r = M_PI / 180; $dla = ($la2 - $la1) * $r; $dlo = ($lo2 - $lo1) * $r;
+        $a = sin($dla / 2) ** 2 + cos($la1 * $r) * cos($la2 * $r) * sin($dlo / 2) ** 2;
+        return 12742 * asin(min(1, sqrt($a)));
+    }
+
+    /**
+     * APURACAO NO MAPA: votos de Samyra (federal) e Andre (estadual) por LOCAL DE VOTACAO de Maceio
+     * (boletim de urna x coordenadas do TSE), agregados por bairro e por macrorregiao.
+     * O bairro do local vem do TSE e e casado com os bairros do mapa pelo nome; se nao casar,
+     * vale o bairro mais proximo. E o bairro ONDE SE VOTA, nao onde o eleitor mora.
+     * Cobertura = soma por secao de min(votos, cadastrados da campanha) / cadastrados (ver /apuracao).
+     */
+    public static function dadosApuracao(array $ras): array
+    {
+        $vazio = ['tem' => false, 'locais' => [], 'ras' => [], 'bairros' => [], 'pendentes' => 0];
+        try {
+            $pdo = Database::getInstance();
+            $sql = "SELECT l.zona, l.nr_local, MAX(l.nm_local) nm_local, MAX(l.endereco) endereco, MAX(l.bairro) bairro,
+                           MAX(l.lat) lat, MAX(l.lng) lng, COUNT(*) secoes,
+                           SUM(s.v6) v6, SUM(s.v7) v7, SUM(s.val6) val6, SUM(s.val7) val7, SUM(s.comp) comp, SUM(s.aptos) aptos,
+                           SUM(COALESCE(g.cad, 0)) cad,
+                           SUM(LEAST(s.v6, COALESCE(g.cad, 0))) cob6, SUM(LEAST(s.v7, COALESCE(g.cad, 0))) cob7
+                    FROM apuracao_locais l
+                    JOIN (SELECT f.zona, f.secao, f.votos_cand v6, f.votos_nominais + f.votos_legenda val6,
+                                 s.votos_cand v7, s.votos_nominais + s.votos_legenda val7, f.comparecimento comp, f.aptos
+                            FROM apuracao_secoes f JOIN apuracao_secoes s ON s.cargo = 7 AND s.zona = f.zona AND s.secao = f.secao
+                           WHERE f.cargo = 6) s ON s.zona = l.zona AND s.secao = l.secao
+                    LEFT JOIN (SELECT CAST(e.zona_eleitoral AS UNSIGNED) zona, COALESCE(ag.principal, CAST(e.secao AS UNSIGNED)) secao, COUNT(*) cad
+                                 FROM eleitores e
+                                 LEFT JOIN apuracao_agregadas ag ON ag.zona = CAST(e.zona_eleitoral AS UNSIGNED) AND ag.secao = CAST(e.secao AS UNSIGNED)
+                                WHERE e.ativo = 1 GROUP BY 1, 2) g ON g.zona = l.zona AND g.secao = l.secao
+                    WHERE l.cd_municipio = 27855 AND l.lat IS NOT NULL
+                    GROUP BY l.zona, l.nr_local";
+            $rows = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+            if (!$rows) return $vazio;
+            $pend = (int)$pdo->query("SELECT COUNT(*) FROM apuracao_pendentes WHERE cd_municipio = 27855")->fetchColumn();
+        } catch (Throwable $e) {
+            error_log('mapa apuracao: ' . $e->getMessage());
+            return $vazio;
+        }
+
+        // bairros do mapa: nome normalizado -> [ra, nome, lat, lng]
+        $idx = [];
+        foreach ($ras as $ra) foreach ($ra['bairros'] as $b) {
+            $idx[self::normBairro($b['nome'])] = ['ra' => (int)$ra['id'], 'nome' => $b['nome'], 'lat' => (float)$b['lat'], 'lng' => (float)$b['lng']];
+        }
+        $soma = fn() => ['v6' => 0, 'v7' => 0, 'val6' => 0, 'val7' => 0, 'cad' => 0, 'cob6' => 0, 'cob7' => 0, 'locais' => 0, 'secoes' => 0, 'comp' => 0, 'aptos' => 0];
+        $acum = function (array &$a, array $l) {
+            foreach (['v6', 'v7', 'val6', 'val7', 'cad', 'cob6', 'cob7', 'secoes', 'comp', 'aptos'] as $k) $a[$k] += (int)$l[$k];
+            $a['locais']++;
+        };
+        $locais = []; $porRa = []; $porBairro = []; $aprox = 0;
+        foreach ($rows as $r) {
+            $nb = self::normBairro((string)$r['bairro']);
+            $alvo = $idx[$nb] ?? null; $exato = $alvo !== null;
+            if (!$alvo) {  // bairro do TSE que nao existe no mapa: usa o mais proximo
+                $melhor = 1e9;
+                foreach ($idx as $c) { $d = self::distKm((float)$r['lat'], (float)$r['lng'], $c['lat'], $c['lng']); if ($d < $melhor) { $melhor = $d; $alvo = $c; } }
+                $aprox++;
+            }
+            $rid = $alvo['ra'];
+            $porRa[$rid] ??= $soma() + ['top' => []];
+            $acum($porRa[$rid], $r);
+            $kb = $rid . '|' . $alvo['nome'];
+            $porBairro[$kb] ??= $soma() + ['ra' => $rid, 'nome' => $alvo['nome']];
+            $acum($porBairro[$kb], $r);
+            $porRa[$rid]['top'][] = ['nome' => $r['nm_local'], 'bairro' => $r['bairro'], 'v6' => (int)$r['v6'], 'v7' => (int)$r['v7'], 'cad' => (int)$r['cad']];
+            $locais[] = ['lat' => (float)$r['lat'], 'lng' => (float)$r['lng'], 'nome' => $r['nm_local'], 'end' => $r['endereco'], 'bairro' => $r['bairro'],
+                'ra' => $rid, 'secoes' => (int)$r['secoes'], 'v6' => (int)$r['v6'], 'v7' => (int)$r['v7'], 'val6' => (int)$r['val6'], 'val7' => (int)$r['val7'],
+                'cad' => (int)$r['cad'], 'cob6' => (int)$r['cob6'], 'cob7' => (int)$r['cob7'], 'comp' => (int)$r['comp'], 'aptos' => (int)$r['aptos']];
+        }
+        foreach ($porRa as $rid => &$a) {
+            usort($a['top'], fn($x, $y) => ($y['v6'] + $y['v7']) <=> ($x['v6'] + $x['v7']));
+            $a['top'] = array_slice($a['top'], 0, 5);
+        }
+        unset($a);
+        $tot = $soma(); foreach ($porRa as $a) foreach (['v6', 'v7', 'val6', 'val7', 'cad', 'cob6', 'cob7', 'secoes', 'comp', 'aptos'] as $k) $tot[$k] += $a[$k];
+        $tot['locais'] = count($locais);
+        return ['tem' => true, 'locais' => $locais, 'ras' => $porRa, 'bairros' => array_values($porBairro), 'total' => $tot, 'pendentes' => $pend, 'locais_aproximados' => $aprox];
     }
 
     /**
@@ -41,28 +135,34 @@ class MapaRaController extends Controller
     {
         $ras = self::ras();
 
-        $sql = "SELECT b.regiao_id AS rid,
-                       b.nome      AS bairro,
+        // Cadastros por BAIRRO (de Maceio). Casa pelo NOME do bairro e usa a lista de bairros de cada
+        // macrorregiao deste mapa (ras()), nao o regiao_id do banco: as duas listas divergiam
+        // (ex.: o banco poe Prado/Vergel do Lago/Ponta Grossa na regiao 2 e o mapa na R-3), o que
+        // deixava o Centro-Lagunar com 0 cadastrados. Corrigido na v3.3.0.
+        $sql = "SELECT b.nome      AS bairro,
                        COUNT(e.id) AS total,
                        SUM(CASE WHEN e.status='confirmado' THEN 1 ELSE 0 END) AS confirmado,
                        SUM(CASE WHEN e.status='indeciso'   THEN 1 ELSE 0 END) AS indeciso,
                        SUM(CASE WHEN e.status='nao_apto'   THEN 1 ELSE 0 END) AS nao_apto
                 FROM bairros b
-                LEFT JOIN eleitores e ON e.bairro = b.nome AND e.cidade = b.cidade
-                GROUP BY b.regiao_id, b.nome";
+                LEFT JOIN eleitores e ON e.bairro = b.nome AND e.cidade = b.cidade AND e.ativo = 1
+                WHERE b.cidade LIKE 'Macei%'
+                GROUP BY b.nome";
         $stmt = Database::getInstance()->query($sql);
         $porBairro = [];
-        $porRa     = [];
         foreach ($stmt->fetchAll() as $r) {
-            $rid = (int)$r['rid'];
-            $key = $rid . '|' . mb_strtolower((string)$r['bairro']);
-            $porBairro[$key] = [
+            $porBairro[self::normBairro((string)$r['bairro'])] = [
                 'total'      => (int)$r['total'],
                 'confirmado' => (int)$r['confirmado'],
                 'indeciso'   => (int)$r['indeciso'],
                 'nao_apto'   => (int)$r['nao_apto'],
             ];
-            $porRa[$rid] = ($porRa[$rid] ?? 0) + (int)$r['total'];
+        }
+        $porRa = [];
+        foreach ($ras as $ra) {
+            $t = 0;
+            foreach ($ra['bairros'] as $b) { $t += $porBairro[self::normBairro($b['nome'])]['total'] ?? 0; }
+            $porRa[$ra['id']] = $t;
         }
         $totalCadastros = array_sum($porRa);
 
@@ -79,8 +179,7 @@ class MapaRaController extends Controller
 
             $confTotal = 0; $indTotal = 0; $naoTotal = 0;
             foreach ($ra['bairros'] as $j => $b) {
-                $key = $ra['id'] . '|' . mb_strtolower($b['nome']);
-                $c = $porBairro[$key] ?? [
+                $c = $porBairro[self::normBairro($b['nome'])] ?? [
                     'total' => 0, 'confirmado' => 0, 'indeciso' => 0, 'nao_apto' => 0
                 ];
                 $ras[$i]['bairros'][$j]['total']      = $c['total'];
