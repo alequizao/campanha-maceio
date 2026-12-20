@@ -23,7 +23,7 @@ $um = new Usuario();
 $em = new Eleitor();
 
 // ---- Senha padrao de todos os usuarios de teste ----
-$SENHA = '123456';
+$SENHA = 'teste';
 
 // ---- Estrutura de teste ----
 $estrutura = [
