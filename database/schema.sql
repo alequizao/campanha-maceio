@@ -152,15 +152,15 @@ CREATE TABLE `tags_eleitor` (
 -- =====================================================================
 
 -- Usuario administrador padrao
--- Email: admin@politica.com  | Senha: admin123
--- Hash gerado com password_hash('admin123', PASSWORD_BCRYPT)
+-- Usuario: teste  | Senha: teste
+-- Hash gerado com password_hash('teste', PASSWORD_BCRYPT)
 INSERT INTO `usuarios` (`nome`, `email`, `senha`, `tipo`, `delegado_id`, `telefone`, `ativo`) VALUES
-('Administrador',     'admin@politica.com',     '$2y$10$ck8XSwgWmcXzy03CIdK1suNhCnbm86e4OR4SqFK0jfdkscPTPJ56i', 'supervisao',  NULL, '82999990000', 1),
--- Senha: 123456 (para os exemplos abaixo)
-('Gil Delegado',      'gil@politica.com',       '$2y$10$hAbYIA5jSH3E39Ft15uPiuWiO.zSNybIsXYJEH3sY8VjqPSXu2YG6', 'delegado', NULL, '82988880001', 1),
-('Maria Fiscal',      'maria@politica.com',     '$2y$10$hAbYIA5jSH3E39Ft15uPiuWiO.zSNybIsXYJEH3sY8VjqPSXu2YG6', 'fiscal',   2,    '82977770002', 1),
-('Joao Fiscal',       'joao@politica.com',      '$2y$10$hAbYIA5jSH3E39Ft15uPiuWiO.zSNybIsXYJEH3sY8VjqPSXu2YG6', 'fiscal',   2,    '82977770003', 1),
-('Carla Fiscal',      'carla.fiscal@politica.com','$2y$10$hAbYIA5jSH3E39Ft15uPiuWiO.zSNybIsXYJEH3sY8VjqPSXu2YG6', 'fiscal',  2,    '82977770004', 1);
+('Teste',             'teste',                  '$2y$10$kuqQEFrk5gaciLiJaRfoNupL.Mg0icfq4fEiJP17KX2EZ/QorZriW', 'supervisao',  NULL, '82999990000', 1),
+-- Senha: teste (para os exemplos abaixo)
+('Gil Delegado',      'gil@politica.com',       '$2y$10$kuqQEFrk5gaciLiJaRfoNupL.Mg0icfq4fEiJP17KX2EZ/QorZriW', 'delegado', NULL, '82988880001', 1),
+('Maria Fiscal',      'maria@politica.com',     '$2y$10$kuqQEFrk5gaciLiJaRfoNupL.Mg0icfq4fEiJP17KX2EZ/QorZriW', 'fiscal',   2,    '82977770002', 1),
+('Joao Fiscal',       'joao@politica.com',      '$2y$10$kuqQEFrk5gaciLiJaRfoNupL.Mg0icfq4fEiJP17KX2EZ/QorZriW', 'fiscal',   2,    '82977770003', 1),
+('Carla Fiscal',      'carla.fiscal@politica.com','$2y$10$kuqQEFrk5gaciLiJaRfoNupL.Mg0icfq4fEiJP17KX2EZ/QorZriW', 'fiscal',  2,    '82977770004', 1);
 
 -- Regioes Administrativas (RAs) oficiais de Maceio
 INSERT INTO `regioes` (`id`, `nome`, `cor`, `descricao`) VALUES
