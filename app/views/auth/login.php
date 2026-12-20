@@ -67,9 +67,9 @@
 <!--
     <div style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid #E1E5EA; font-size:.8rem; color:#6B7280;">
         <strong>Acessos de teste:</strong><br>
-        admin@politica.com / admin123 (Supervisao)<br>
-        gil@politica.com / 123456 (Coordenador)<br>
-        maria@politica.com / 123456 (Fiscal)
+        teste / teste (Supervisao)<br>
+        gil@politica.com / teste (Coordenador)<br>
+        maria@politica.com / teste (Fiscal)
     </div>
 -->    
 </div>
