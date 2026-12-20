@@ -34,7 +34,7 @@ mt_srand(20260509);
 
 $pdo->beginTransaction();
 try {
-    $senhaHash = password_hash('123456', PASSWORD_BCRYPT);
+    $senhaHash = password_hash('teste', PASSWORD_BCRYPT);
 
     // ---------------------------------------------------------------
     // 1. Bairros das novas cidades
