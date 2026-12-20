@@ -145,7 +145,7 @@ com o JS desligado, o sistema funciona do jeito tradicional.
 
 ## Login / credenciais
 - Login por **usuário OU e-mail + senha**.
-- Admin (supervisão, acesso total): e-mail `admin@politica.com` / senha `admin123` — **trocar em produção**.
+- Admin (supervisão, acesso total): usuario `teste` / senha `teste` — **trocar em produção**.
 - Detalhes completos e senhas em `credenciais.txt`.
 
 ## Regras de cadastro (usuarios)
