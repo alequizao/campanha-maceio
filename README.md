@@ -100,10 +100,10 @@ Isso cria a base `politica`, todas as tabelas, **dados iniciais** (regiões, bai
 
 | Email | Senha | Tipo |
 |---|---|---|
-| `admin@politica.com` | `admin123` | Supervisão |
-| `gil@politica.com` | `123456` | Coordenador |
-| `maria@politica.com` | `123456` | Liderança |
-| `joao@politica.com` | `123456` | Liderança |
+| `teste` | `teste` | Supervisão |
+| `gil@politica.com` | `teste` | Coordenador |
+| `maria@politica.com` | `teste` | Liderança |
+| `joao@politica.com` | `teste` | Liderança |
 
 > Credenciais do banco em `config/database.php`. Em produção, troque a senha.
 
@@ -216,12 +216,12 @@ Você pode adicionar mais cidades/bairros/zonas direto no MySQL ou nas tabelas c
 
 ## 🧪 Testes rápidos
 
-1. Faça login como `admin@politica.com / admin123`
+1. Faça login como `teste / teste`
 2. Acesse o dashboard — deve mostrar 3 eleitores de exemplo
 3. Crie um novo eleitor pelo botão "+ Novo Eleitor"
 4. Tente cadastrar um telefone repetido → erro
 5. Cadastre 30 eleitores em uma liderança → o 31º é bloqueado
-6. Faça logout e entre como `maria@politica.com / 123456` → vê apenas seus eleitores
+6. Faça logout e entre como `maria@politica.com / teste` → vê apenas seus eleitores
 7. Exporte CSV e abra no Excel
 
 ---
