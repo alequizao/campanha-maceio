@@ -13,13 +13,13 @@ ALTER TABLE `usuarios`
     NOT NULL;
 
 -- Usuario padrao para gestao de eleitores.
--- Email: admin.eleitores@politica.com  | Senha: admin123
--- Hash gerado com password_hash('admin123', PASSWORD_BCRYPT)
+-- Email: teste.eleitores@politica.com  | Senha: teste
+-- Hash gerado com password_hash('teste', PASSWORD_BCRYPT)
 INSERT INTO `usuarios`
     (`nome`, `email`, `senha`, `tipo`, `delegado_id`, `telefone`, `ativo`)
 VALUES
     ('Admin Eleitores',
-     'admin.eleitores@politica.com',
+     'teste.eleitores@politica.com',
      '$2y$10$ck8XSwgWmcXzy03CIdK1suNhCnbm86e4OR4SqFK0jfdkscPTPJ56i',
      'admin_eleitores',
      NULL,
