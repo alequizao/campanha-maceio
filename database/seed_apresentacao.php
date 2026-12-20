@@ -10,7 +10,7 @@
  *  - Vinculo coordenador <-> regioes (usuario_regioes)
  *  - Tags aplicadas a parte dos eleitores
  * Idempotente: pode ser re-executado sem duplicar registros.
- * Senha de todos os usuarios criados: 123456
+ * Senha de todos os usuarios criados: teste
  * --------------------------------------------------------------
  */
 
@@ -22,7 +22,7 @@ $pdo = new PDO($dsn, $dbConf['username'], $dbConf['password'], $dbConf['options'
 
 mt_srand(20260706);
 
-$SENHA_PLANA = '123456';
+$SENHA_PLANA = 'teste';
 $senhaHash   = password_hash($SENHA_PLANA, PASSWORD_BCRYPT);
 
 // Centro aproximado de cada regiao (para lat/lng dos fiscais)
